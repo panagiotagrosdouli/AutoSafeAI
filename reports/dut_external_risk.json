@@ -1,0 +1,151 @@
+{
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "files": [
+    {
+      "file": "intersection_03_ped",
+      "sha": "5691157825b67e30f3c6308361e7bd7bccc2a00e",
+      "rows": 1277,
+      "tracks": 11
+    },
+    {
+      "file": "intersection_13_ped",
+      "sha": "8335c432020f2c5a10d9bed7d8e8d718876a19a4",
+      "rows": 1841,
+      "tracks": 16
+    },
+    {
+      "file": "intersection_14_ped",
+      "sha": "149eecdc3c6fd98064c08a3f0e5fc62f500ef864",
+      "rows": 1238,
+      "tracks": 7
+    },
+    {
+      "file": "roundabout_06_ped",
+      "sha": "6968152409d37af30e1ba1db22995cbfa196af21",
+      "rows": 2101,
+      "tracks": 16
+    },
+    {
+      "file": "intersection_12_ped",
+      "sha": "f0cf96727ed30f9c13fdca9145e741d04d987af4",
+      "rows": 3532,
+      "tracks": 24
+    },
+    {
+      "file": "intersection_12_veh",
+      "sha": "2c0beff99829010592f0f14f2e15dd27484a6d9e",
+      "rows": 200,
+      "tracks": 1
+    },
+    {
+      "file": "intersection_16_ped",
+      "sha": "e36cd1cdc255c285267a61434cdc11d23080eeb9",
+      "rows": 3234,
+      "tracks": 21
+    },
+    {
+      "file": "intersection_16_veh",
+      "sha": "a5ee35b319e94ca237a708a3c21368c8695b59e3",
+      "rows": 239,
+      "tracks": 1
+    },
+    {
+      "file": "intersection_17_ped",
+      "sha": "73dc87f1ca3a1e5eb0e723c51660805c05215b9f",
+      "rows": 1759,
+      "tracks": 13
+    },
+    {
+      "file": "intersection_17_veh",
+      "sha": "a2fca22936ad2f87457a83f413ded410656c4382",
+      "rows": 151,
+      "tracks": 1
+    },
+    {
+      "file": "roundabout_10_ped",
+      "sha": "2d86446bce9bb3a3df9361dcb12135104b456a7d",
+      "rows": 5571,
+      "tracks": 33
+    },
+    {
+      "file": "roundabout_10_veh",
+      "sha": "83232d5ad0ea3be861b026e99dabb4b5644639c1",
+      "rows": 287,
+      "tracks": 2
+    }
+  ],
+  "split": {
+    "train": [
+      "intersection_03",
+      "intersection_13",
+      "intersection_14",
+      "roundabout_06"
+    ],
+    "test": [
+      "intersection_12",
+      "intersection_16",
+      "intersection_17",
+      "roundabout_10"
+    ]
+  },
+  "method": "Frozen empirical residual trajectory bootstrap as in earlier predictor; use separate newly selected test clips not used in previous fit or calibration. 25-frame history and 72-frame future, origins spaced at least 72 frames. Nearest vehicle with complete observation; CV vehicle forecast. Radii 2/3/4m, fixed sensitivity grid; no threshold tuned to outcomes.",
+  "train_windows": 45,
+  "test_windows": 113,
+  "eligible_pair_windows": 104,
+  "draws_per_window": 1000,
+  "total_mc_draws": 104000,
+  "summary": [
+    {
+      "radius_m": 2,
+      "test_pairs": 104,
+      "observed_positive": 0,
+      "observed_negative": 104,
+      "empirical_event_fraction": 0,
+      "probabilistic_brier": 0.03713493269230769,
+      "deterministic_cv_brier": 0.04807692307692308,
+      "sensitivity_at_half": null,
+      "specificity_at_half": 0.9615384615384616
+    },
+    {
+      "radius_m": 3,
+      "test_pairs": 104,
+      "observed_positive": 14,
+      "observed_negative": 90,
+      "empirical_event_fraction": 0.1346153846153846,
+      "probabilistic_brier": 0.13760005769230765,
+      "deterministic_cv_brier": 0.16346153846153846,
+      "sensitivity_at_half": 0.42857142857142855,
+      "specificity_at_half": 0.9
+    },
+    {
+      "radius_m": 4,
+      "test_pairs": 104,
+      "observed_positive": 27,
+      "observed_negative": 77,
+      "empirical_event_fraction": 0.25961538461538464,
+      "probabilistic_brier": 0.11102969230769232,
+      "deterministic_cv_brier": 0.1346153846153846,
+      "sensitivity_at_half": 0.7037037037037037,
+      "specificity_at_half": 0.935064935064935
+    }
+  ],
+  "by_clip": {
+    "intersection_12": {
+      "eligible": 28,
+      "positive_at_2m": 0
+    },
+    "intersection_16": {
+      "eligible": 25,
+      "positive_at_2m": 0
+    },
+    "intersection_17": {
+      "eligible": 7,
+      "positive_at_2m": 0
+    },
+    "roundabout_10": {
+      "eligible": 44,
+      "positive_at_2m": 0
+    }
+  },
+  "limitations": "Separate clips, not separate independent locations. Convenience sample selected by file size; all outcomes are center-distance events, not physical collisions. Filtered trajectories may have upstream smoothing. Complete observation selection induces bias. Brier is descriptive, not calibration proof. Multiple observations can share agents/recordings; no IID uncertainty claims."
+}
