@@ -1,0 +1,107 @@
+{
+  "source_commit": "84ae26819cd727d2a0c3a139a5ed09bd63f91c1e",
+  "maps": {
+    "cz_zlin": {
+      "path": "database/cz_zlin/cz_zlin.xodr",
+      "sha": "4d29f863cc167c2feecc48b01c3337bd383279c9"
+    },
+    "jp_taito": {
+      "path": "database/jp_taito/jp_taito.xodr",
+      "sha": "71f6d1d1c89f2cc9ae3e24964b090ecb2243db54"
+    }
+  },
+  "scenarios": [
+    {
+      "site": "cz_zlin",
+      "id": 2559,
+      "path": "database/cz_zlin/2559_scenario.xosc",
+      "sha": "033d9547316778750ba6a484437a2c80a899cb85"
+    },
+    {
+      "site": "cz_zlin",
+      "id": 2899,
+      "path": "database/cz_zlin/2899_scenario.xosc",
+      "sha": "d6affe05fbc2f8ad2f95302a1ea5b34e8178bfe9"
+    },
+    {
+      "site": "cz_zlin",
+      "id": 113,
+      "path": "database/cz_zlin/113_scenario.xosc",
+      "sha": "b075cee38d5a689a4229261e093f2de888fb8034"
+    },
+    {
+      "site": "jp_taito",
+      "id": 2800,
+      "path": "database/jp_taito/2800_scenario.xosc",
+      "sha": "94de8cca35e80e59914b8c553544ed7dd86ca1d7"
+    },
+    {
+      "site": "jp_taito",
+      "id": 3816,
+      "path": "database/jp_taito/3816_scenario.xosc",
+      "sha": "2a19deba5b89ba43187410223fd947cdc8212673"
+    },
+    {
+      "site": "jp_taito",
+      "id": 6305,
+      "path": "database/jp_taito/6305_scenario.xosc",
+      "sha": "27118119f5e6517d3ab5beb449f52f7903ec79ab"
+    }
+  ],
+  "total_car_trajectory_instances": 43,
+  "matched_single_road_tracks": 3,
+  "matched_tracks": [
+    {
+      "site": "cz_zlin",
+      "scenario": 2559,
+      "track": "Trajectory_track_car_2581.0",
+      "road_id": "0",
+      "vertices": 14,
+      "driving_center_vertices": 14,
+      "single_driving_lane": false,
+      "lane_ids": [
+        -4,
+        -5
+      ],
+      "lane_types": [
+        "driving"
+      ]
+    },
+    {
+      "site": "jp_taito",
+      "scenario": 6305,
+      "track": "Trajectory_track_car_6376.0",
+      "road_id": "0",
+      "vertices": 21,
+      "driving_center_vertices": 21,
+      "single_driving_lane": true,
+      "lane_ids": [
+        -2
+      ],
+      "lane_types": [
+        "driving"
+      ]
+    },
+    {
+      "site": "jp_taito",
+      "scenario": 6305,
+      "track": "Trajectory_track_car_6383.0",
+      "road_id": "2",
+      "vertices": 23,
+      "driving_center_vertices": 23,
+      "single_driving_lane": true,
+      "lane_ids": [
+        -2
+      ],
+      "lane_types": [
+        "driving"
+      ]
+    }
+  ],
+  "lane_fraction_transfer": {
+    "status": "not_evaluated",
+    "reason": "Original pair missing or not wholly in a single driving lane"
+  },
+  "method": "0.25m sampled reference projection; OpenDRIVE laneOffset and lane width cubic records evaluated at longitudinal position, signed lane accumulation; border-only lane representations unsupported. Selected same single-road heading/monotonic filters as original transfer. Lane-fraction mapping uses the original source/target pair only if centers remain in one driving lane.",
+  "limitations": "Center position not footprint; map accuracy and legal direction not verified. No multi-road or junction routing, no closed-loop neural controller on this map. Source and target clips selected previously; not independent validation. No DUT map available."
+}
