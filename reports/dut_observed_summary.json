@@ -1,0 +1,48 @@
+{
+  "dataset": "DUT filtered trajectories",
+  "source_repository": "https://github.com/dongfang-steven-yang/vci-dataset-dut",
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "method": "All finite speed rows in four CSV files; pedestrian speed from hypot(vx_est,vy_est); vehicle speed abs(vel_est). Row-weighted descriptive statistics, not independent samples.",
+  "files": [
+    {
+      "path": "data/trajectories_filtered/intersection_01_traj_ped_filtered.csv",
+      "blob_sha": "7501f64e0754e41ef0f64d194cf4e23415aa799c",
+      "rows": 1750,
+      "agents": 13,
+      "frames": 262,
+      "valid_speed_rows": 1750,
+      "mean_speed_mps": 1.2262984970009911,
+      "median_speed_mps": 1.2973953111365977
+    },
+    {
+      "path": "data/trajectories_filtered/intersection_01_traj_veh_filtered.csv",
+      "blob_sha": "d14eda5b44f48fd46c2e39729c2d7c896d02dda5",
+      "rows": 290,
+      "agents": 2,
+      "frames": 214,
+      "valid_speed_rows": 290,
+      "mean_speed_mps": 2.953917520052202,
+      "median_speed_mps": 2.966774523878578
+    },
+    {
+      "path": "data/trajectories_filtered/intersection_02_traj_ped_filtered.csv",
+      "blob_sha": "45e36ca2b8b1bcbe31bd8cc83133a4e0423c1bfc",
+      "rows": 538,
+      "agents": 4,
+      "frames": 191,
+      "valid_speed_rows": 538,
+      "mean_speed_mps": 1.2876328783213635,
+      "median_speed_mps": 1.2479149790220812
+    },
+    {
+      "path": "data/trajectories_filtered/intersection_02_traj_veh_filtered.csv",
+      "blob_sha": "019e8009566aa58c6f791b9d793f2cc68e7d5d0e",
+      "rows": 554,
+      "agents": 3,
+      "frames": 191,
+      "valid_speed_rows": 554,
+      "mean_speed_mps": 0.7291202968773814,
+      "median_speed_mps": 0.032996451581768206
+    }
+  ]
+}
