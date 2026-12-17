@@ -1,0 +1,551 @@
+{
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "files": {
+    "intersection_01_traj_ped_filtered.csv": "7501f64e0754e41ef0f64d194cf4e23415aa799c",
+    "intersection_01_traj_veh_filtered.csv": "d14eda5b44f48fd46c2e39729c2d7c896d02dda5",
+    "intersection_02_traj_ped_filtered.csv": "45e36ca2b8b1bcbe31bd8cc83133a4e0423c1bfc",
+    "intersection_02_traj_veh_filtered.csv": "019e8009566aa58c6f791b9d793f2cc68e7d5d0e"
+  },
+  "fps": 23.98,
+  "horizon_s": 5,
+  "disc_center_radii_m": [
+    1,
+    2,
+    3
+  ],
+  "pet_zone_radius_m": 1,
+  "recordings": [
+    {
+      "clip": "intersection_01",
+      "pairs": 21,
+      "synchronous_pair_frames": 1796,
+      "min_observed_center_distance_m": 2.2849700501566828,
+      "ttc_pairs_by_radius": {
+        "1": 0,
+        "2": 1,
+        "3": 5
+      },
+      "pairs_with_complete_zone_occupancy": 4,
+      "pairs_with_nonoverlap_pet": 4,
+      "min_zone_pet_s": 0.9825995577435078,
+      "pairs_detail": [
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "0",
+          "common_frames": 142,
+          "min_center_distance_m": 3.519062534780523,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": 3.4272126292110943,
+          "complete_zone_interval_pairs": 1,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "1",
+          "common_frames": 142,
+          "min_center_distance_m": 2.7751312821514027,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": 0
+          },
+          "min_zone_pet_s": 4.588615265568359,
+          "complete_zone_interval_pairs": 1,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "2",
+          "common_frames": 62,
+          "min_center_distance_m": 7.330292156054327,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "3",
+          "common_frames": 60,
+          "min_center_distance_m": 7.518502852637486,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "4",
+          "common_frames": 106,
+          "min_center_distance_m": 5.143212355105777,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "5",
+          "common_frames": 142,
+          "min_center_distance_m": 3.9500237495451427,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "6",
+          "common_frames": 106,
+          "min_center_distance_m": 6.909279726800115,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "7",
+          "common_frames": 82,
+          "min_center_distance_m": 11.422808606203622,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "8",
+          "common_frames": 75,
+          "min_center_distance_m": 12.157280397580058,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "9",
+          "common_frames": 46,
+          "min_center_distance_m": 14.307013601998369,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "10",
+          "common_frames": 85,
+          "min_center_distance_m": 14.933759039281231,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "11",
+          "common_frames": 54,
+          "min_center_distance_m": 7.688054927426197,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "0",
+          "common_frames": 148,
+          "min_center_distance_m": 2.2849700501566828,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": 0
+          },
+          "min_zone_pet_s": 0.9825995577435078,
+          "complete_zone_interval_pairs": 1,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "1",
+          "common_frames": 148,
+          "min_center_distance_m": 2.8045697265881633,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": 0
+          },
+          "min_zone_pet_s": 2.1019505243226853,
+          "complete_zone_interval_pairs": 1,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "4",
+          "common_frames": 40,
+          "min_center_distance_m": 9.494454024644917,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "5",
+          "common_frames": 148,
+          "min_center_distance_m": 2.3535002519745345,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": 0
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "6",
+          "common_frames": 40,
+          "min_center_distance_m": 10.821041216697036,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "7",
+          "common_frames": 16,
+          "min_center_distance_m": 17.052123409330942,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "8",
+          "common_frames": 9,
+          "min_center_distance_m": 18.098108515025405,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "10",
+          "common_frames": 19,
+          "min_center_distance_m": 19.07258734547995,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "11",
+          "common_frames": 126,
+          "min_center_distance_m": 4.5454628443871865,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": 2.1624189424498046,
+            "3": 1.3808073440574478
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        }
+      ]
+    },
+    {
+      "clip": "intersection_02",
+      "pairs": 12,
+      "synchronous_pair_frames": 1538,
+      "min_observed_center_distance_m": 2.4339117552949086,
+      "ttc_pairs_by_radius": {
+        "1": 0,
+        "2": 2,
+        "3": 3
+      },
+      "pairs_with_complete_zone_occupancy": 1,
+      "pairs_with_nonoverlap_pet": 1,
+      "min_zone_pet_s": 1.0654889932210794,
+      "pairs_detail": [
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "0",
+          "common_frames": 191,
+          "min_center_distance_m": 3.5739745501418594,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": 2.686056031844617,
+            "3": 0.5534794732684047
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "1",
+          "common_frames": 162,
+          "min_center_distance_m": 3.341975751110929,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": 4.874413281023472,
+            "3": 3.0002375211264947
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "2",
+          "common_frames": 165,
+          "min_center_distance_m": 3.7790038824061685,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "0",
+          "pedestrian_id": "3",
+          "common_frames": 20,
+          "min_center_distance_m": 3.09926302530251,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "0",
+          "common_frames": 191,
+          "min_center_distance_m": 5.802682684409729,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "1",
+          "common_frames": 162,
+          "min_center_distance_m": 6.266214066021979,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "2",
+          "common_frames": 165,
+          "min_center_distance_m": 6.683170963886509,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "1",
+          "pedestrian_id": "3",
+          "common_frames": 20,
+          "min_center_distance_m": 5.550577363220164,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "2",
+          "pedestrian_id": "0",
+          "common_frames": 172,
+          "min_center_distance_m": 2.4339117552949086,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": 0
+          },
+          "min_zone_pet_s": 1.0654889932210794,
+          "complete_zone_interval_pairs": 1,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "2",
+          "pedestrian_id": "1",
+          "common_frames": 143,
+          "min_center_distance_m": 6.251906794006872,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "2",
+          "pedestrian_id": "2",
+          "common_frames": 146,
+          "min_center_distance_m": 6.473653540635305,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        },
+        {
+          "vehicle_id": "2",
+          "pedestrian_id": "3",
+          "common_frames": 1,
+          "min_center_distance_m": 12.194382615674453,
+          "min_disc_entry_ttc_s": {
+            "1": null,
+            "2": null,
+            "3": null
+          },
+          "min_zone_pet_s": null,
+          "complete_zone_interval_pairs": 0,
+          "overlapping_zone_interval_pairs": 0
+        }
+      ]
+    }
+  ],
+  "scenario_candidates": [
+    {
+      "clip": "intersection_01",
+      "vehicle_id": "1",
+      "pedestrian_id": "11",
+      "frame": 134,
+      "ttc_s": 2.1624189424498046,
+      "center_distance_m": 10.95853500178557,
+      "vehicle_speed_mps": 2.9606335780535353,
+      "pedestrian_speed_mps": 1.6770456822370272
+    },
+    {
+      "clip": "intersection_02",
+      "vehicle_id": "0",
+      "pedestrian_id": "0",
+      "frame": 150,
+      "ttc_s": 2.686056031844617,
+      "center_distance_m": 5.695007923996898,
+      "vehicle_speed_mps": 0.0017106195611424396,
+      "pedestrian_speed_mps": 1.5537165363002765
+    },
+    {
+      "clip": "intersection_02",
+      "vehicle_id": "0",
+      "pedestrian_id": "1",
+      "frame": 11,
+      "ttc_s": 4.874413281023472,
+      "center_distance_m": 5.755096039132212,
+      "vehicle_speed_mps": 0.0590046967779424,
+      "pedestrian_speed_mps": 1.1058639962824608
+    }
+  ],
+  "definitions": {
+    "ttc": "Time until relative constant-velocity center separation enters an assumed radius, limited to 5s. Not physical footprint TTC. Zero means already inside radius.",
+    "pet": "Nonnegative time between complete center-occupancy intervals in a 1m circle around geometric path crossing. Overlapping intervals separate; missing complete observations excluded. Not footprint PET or FHWA SSAM implementation.",
+    "drac": "Not estimated: verified longitudinal following geometry and bumper gaps unavailable."
+  },
+  "limitations": "Filtered estimated trajectories from two clips of one site. Proxy parameters chosen for sensitivity analysis, not validated collision envelopes. No crash probability; no causal claims."
+}
