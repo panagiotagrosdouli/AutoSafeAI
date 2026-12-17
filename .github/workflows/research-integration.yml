@@ -1,0 +1,91 @@
+name: Research integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-integration.yml'
+      - 'autosafe/**'
+      - 'experiments/integration/**'
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Fetch pinned esmini distribution
+        run: |
+          mkdir -p runs/engine
+          curl -fL --retry 2 https://github.com/esmini/esmini/releases/download/v3.12.2/esmini-demo_Linux.zip -o /tmp/esmini.zip
+          unzip -q /tmp/esmini.zip -d /tmp/esmini
+          sha256sum /tmp/esmini.zip > runs/engine/archive.sha256
+      - name: Execute upstream scenario smoke test
+        run: |
+          ENGINE=$(find /tmp/esmini -type f -name esmini -print -quit)
+          SCENARIO=$(find /tmp/esmini -type f -name car_walk.xosc -print -quit)
+          test -n "$ENGINE" && test -n "$SCENARIO"
+          chmod +x "$ENGINE"
+          "$ENGINE" --help > runs/engine/help.txt 2>&1 || true
+          timeout 90 "$ENGINE" --headless --fixed_timestep 0.05 --osc "$SCENARIO" --csv_logger "$PWD/runs/engine/replay.csv" > runs/engine/engine.log 2>&1
+          test -s runs/engine/replay.csv
+          sha256sum "$ENGINE" "$SCENARIO" runs/engine/replay.csv > runs/engine/evidence.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esmini-smoke-evidence
+          path: runs/engine/
+  llm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Install pinned local inference runtime
+        run: |
+          mkdir -p /tmp/ollama runs/llm
+          curl -fL --retry 2 https://github.com/ollama/ollama/releases/download/v0.6.8/ollama-linux-amd64.tgz -o /tmp/ollama.tgz
+          sha256sum /tmp/ollama.tgz > runs/llm/runtime.sha256
+          tar -xzf /tmp/ollama.tgz -C /tmp/ollama
+          echo /tmp/ollama/bin >> "$GITHUB_PATH"
+      - name: Start local model and execute grounded rule extraction
+        env:
+          OLLAMA_HOST: 127.0.0.1:11434
+          OLLAMA_NUM_PARALLEL: '1'
+        run: |
+          ollama serve > runs/llm/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
+          ollama pull qwen2.5:1.5b
+          ollama list > runs/llm/models.txt
+          python -m experiments.integration.run_llm
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-grounding-evidence
+          path: runs/llm/
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/dashboard.log 2>&1 &
+          node experiments/integration/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-browser-evidence
+          path: runs/browser/

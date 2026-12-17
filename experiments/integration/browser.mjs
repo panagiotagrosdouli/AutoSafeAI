@@ -1,0 +1,20 @@
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+const out='runs/browser';await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8000/dashboard/',{waitUntil:'networkidle'});
+ await page.getByText('Loaded 6 committed experiment reports.').waitFor();
+ const states=[];
+ for(const radius of ['1','2','3']){
+   await page.locator('#radius').selectOption(radius);
+   states.push({radius,text:await page.locator('#safety').innerText()});
+ }
+ const expected=[['0/21','0/12'],['1/21','2/12'],['5/21','3/12']];
+ if(states.some((s,i)=>expected[i].some(v=>!s.text.includes(v))))throw Error('Incorrect sensitivity output');
+ if(errors.length)throw Error(errors.join('; '));
+ await page.screenshot({path:out+'/dashboard.png',fullPage:true});
+ await writeFile(out+'/result.json',JSON.stringify({states,errors,status:'passed'},null,2));
+}finally{await browser.close()}
