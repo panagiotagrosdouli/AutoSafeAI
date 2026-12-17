@@ -43,3 +43,8 @@ No invented observations, no precomputed fake metrics, no safety certification c
 
 - [Six-file DriveInsight cross-site experiment](reports/driveinsight_transfer.json): 42 trajectory instances, 855 waypoints from Zlín and Taitō. Empirical speed quantile mapping worsened the file-disjoint evaluation error in both directions. Shared within-site timestamp metadata prevents claiming independent recordings. [Reproduction script](experiments/driveinsight_transfer.mjs).
 - [ASAM OpenSCENARIO 1.0 ingestion and schema validator](autosafe/openx.py), with [OpenX limitations and instructions](docs/OPENX.md). Actual schema execution and simulator integration are still pending.
+
+## Road geometry and simulation integration
+
+- [Executed OpenDRIVE reference-line transfer](reports/opendrive_transfer.json): 46 roads, 235 reference geometry segments, one selected 14-vertex transferred trajectory. Reference round-trip consistency is not physical validation. [Reproduction script](experiments/opendrive_transfer.mjs).
+- [esmini runner](autosafe/esmini_runner.py) with explicit schema gate, executable hash, logs and CSV output checks. Real engine execution remains pending. [Geometry and simulator instructions](docs/GEOMETRY.md).
