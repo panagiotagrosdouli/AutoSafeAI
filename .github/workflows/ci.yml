@@ -20,3 +20,6 @@ jobs:
       - run: node --check experiments/dut_real_experiment.mjs
       - run: node --check experiments/driveinsight_transfer.mjs
       - run: node --check experiments/opendrive_transfer.mjs
+      - run: node --check experiments/dut_safety_proxies.mjs
+      - run: node --check experiments/dut_llm_crossing.mjs
+      - run: node --check dashboard/app.js

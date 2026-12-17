@@ -14,10 +14,10 @@
 | Research direction | Implementation | Evidence status |
 |---|---|---|
 | Traffic rule formalization | Official-source TF-IDF retrieval, local Ollama inference, evidence check and narrow executable proxy | Grounded rule draft produced; local LLM pipeline not executed |
-| Statistical scenario transfer | Cross-site empirical speed quantile mapping | Code only; full scenario geometry transfer and validation pending |
+| Statistical scenario transfer | Cross-site empirical speed quantile mapping and road-reference projection | Exploratory transfer experiments executed; independent lane-level validation pending |
 | Human driver modelling | Ridge acceleration model conditioned on speed and nearest VRU gap | Small DUT holdout experiment executed |
 | Monte Carlo safety validation | Seeded empirical-residual planar simulation, explicit proximity metric | 2,000 runs executed in JavaScript experiment; Python implementation not verified |
-| LLM scenario generation | Real candidate selection with source rule and measured states | Local LLM not executed; novel scenario synthesis, map and rule validation pending |
+| LLM scenario generation | LLM-authored measured-state scenario with empirical speed variants | Four counterfactual variants executed; local LLM and full map/rule validation pending |
 | VRU trajectory prediction | Constant-velocity forecast against measured future position | DUT baseline executed; thesis model not available |
 
 ## Run the Python prototype
@@ -48,3 +48,9 @@ No invented observations, no precomputed fake metrics, no safety certification c
 
 - [Executed OpenDRIVE reference-line transfer](reports/opendrive_transfer.json): 46 roads, 235 reference geometry segments, one selected 14-vertex transferred trajectory. Reference round-trip consistency is not physical validation. [Reproduction script](experiments/opendrive_transfer.mjs).
 - [esmini runner](autosafe/esmini_runner.py) with explicit schema gate, executable hash, logs and CSV output checks. Real engine execution remains pending. [Geometry and simulator instructions](docs/GEOMETRY.md).
+
+## Safety metrics and dashboard
+
+- [Executed TTC/PET proxy analysis](reports/dut_safety_proxies.json): 33 vehicle–pedestrian pairs, 3,334 synchronized pair frames. [Method](docs/SAFETY.md).
+- [LLM-authored scenario proposal](scenarios/dut_llm_crossing_001.json) and [executed four-variant report](reports/dut_llm_crossing_001.json). Not an autonomous LLM pipeline run or a compliance determination.
+- [Interactive dashboard](dashboard/index.html): run `python -m http.server 8000` from repository root, then open http://localhost:8000/dashboard/. Reports are real experimental outputs; no mock metrics. Browser testing pending.
