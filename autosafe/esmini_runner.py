@@ -27,7 +27,7 @@ def run(executable, scenario, schema, output, timeout=120):
         result["command"]=command
         try:
             with log.open("wb") as stream:
-                proc=subprocess.run(command,cwd=output,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout,check=False)
+                proc=subprocess.run(command,cwd=scenario.parent,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout,check=False)
             result["returncode"]=proc.returncode
             result["status"]="executed" if proc.returncode==0 and csv.is_file() and csv.stat().st_size>0 else "engine_failed_or_no_csv"
             if csv.is_file():

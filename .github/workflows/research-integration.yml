@@ -109,7 +109,8 @@ jobs:
           BASE=https://raw.githubusercontent.com/Drive1nsight/driveinsightD/84ae26819cd727d2a0c3a139a5ed09bd63f91c1e/database/cz_zlin
           curl -fL --retry 2 "$BASE/2559_scenario.xosc" -o data/replay/2559_scenario.xosc
           curl -fL --retry 2 "$BASE/cz_zlin.xodr" -o data/replay/cz_zlin.xodr
-          python -m autosafe.openx data/replay/2559_scenario.xosc --schema data/replay/OpenSCENARIOv1.0.xsd --fetch-schema --out runs/real_replay/schema.json
+          python -c "from autosafe.openx import fetch_schema; fetch_schema('data/replay/OpenSCENARIOv1.0.xsd')"
+          python -m autosafe.openx_compat data/replay/2559_scenario.xosc data/replay/2559_headless.xosc --schema data/replay/OpenSCENARIOv1.0.xsd --report runs/real_replay/compatibility.json
       - name: Run real source replay if schema valid
         run: |
           curl -fL --retry 2 https://github.com/esmini/esmini/releases/download/v3.12.2/esmini-demo_Linux.zip -o /tmp/esmini.zip
@@ -117,12 +118,12 @@ jobs:
           ENGINE=$(find -L /tmp/esmini -type f -name esmini -print -quit)
           test -n "$ENGINE"
           chmod +x "$ENGINE"
-          python -m autosafe.esmini_runner --engine "$ENGINE" --scenario data/replay/2559_scenario.xosc --schema data/replay/OpenSCENARIOv1.0.xsd --out runs/real_replay/engine
+          python -m autosafe.esmini_runner --engine "$ENGINE" --scenario data/replay/2559_headless.xosc --schema data/replay/OpenSCENARIOv1.0.xsd --out runs/real_replay/engine
       - name: Collect aggregate evidence only
         if: always()
         run: |
           mkdir -p runs/real_replay/public
-          cp runs/real_replay/schema.json runs/real_replay/public/ 2>/dev/null || true
+          cp runs/real_replay/compatibility.json runs/real_replay/public/ 2>/dev/null || true
           cp runs/real_replay/engine/report.json runs/real_replay/public/ 2>/dev/null || true
           test -d runs/real_replay/public
       - uses: actions/upload-artifact@v4
