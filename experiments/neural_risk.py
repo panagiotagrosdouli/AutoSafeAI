@@ -46,7 +46,7 @@ def interactions(te,veh):
         ptrue=te["y"][i]@R.T+p
         initial=float(np.linalg.norm(a[:2]-p))
         label=min(initial,float(np.linalg.norm(obs-ptrue,axis=-1).min()))
-        states.append({"i":i,"clip":str(clip),"frame":int(frame),"origin":p,"R":R,"vehicle":cv,"initial":initial,"observed_min":label})
+        states.append({"i":i,"clip":str(clip),"frame":int(frame),"origin":p,"R":R,"vehicle":cv,"vehicle_origin":a[:2],"vehicle_heading":float(a[2]),"vehicle_speed":float(a[3]),"initial":initial,"observed_min":label})
     if not states:raise ValueError("No complete vehicle interactions")
     return states,exclusions
 
@@ -82,6 +82,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--data",type=Path,default=Path("data/neural_dut"))
     parser.add_argument("--out",type=Path,default=Path("runs/neural_risk/report.json"))
+    parser.add_argument("--esmini-lib",type=Path)
+    parser.add_argument("--schema",type=Path)
     args=parser.parse_args();args.data.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(2);torch.use_deterministic_algorithms(True)
     assert len(set(sum(SPLITS.values(),[])))==sum(map(len,SPLITS.values()))
@@ -90,17 +92,19 @@ def main():
     scale=max(float(np.sqrt(np.mean(tr["x"]**2))),.1)
     veh,manifest=vehicles(args.data,SPLITS["test"])
     states,exclusions=interactions(te,veh)
-    models=[]
+    models=[];ensembles={};banks={}
     for label,cls in [("CV",None),("LSTM",ResidualLSTM),("Transformer",ResidualTransformer)]:
-        cp=[];tp=[];training=[]
+        cp=[];tp=[];training=[];members=[]
         if cls is None:cp=[cal["cv"]];tp=[te["cv"]]
         else:
             for seed in SEEDS:
                 model,epoch,loss=train_one(cls,seed,tr,va,te,scale,25,return_model=True)
+                members.append(model)
                 cp.append(predict(model,cal,scale));tp.append(predict(model,te,scale))
                 training.append({"seed":seed,"best_epoch":epoch,"validation_3s_macro_ade_m":loss})
         calpred=np.mean(cp,axis=0);testpred=np.mean(tp,axis=0)
         bank=cal["y"]-calpred
+        ensembles[label]=members;banks[label]=bank
         models.append({"model":label,"training":training,"forecast":metrics(te,testpred),
                        "calibration":tube(cal,calpred,te,testpred),
                        "risk":risk_metrics(testpred,bank,states)})
@@ -110,6 +114,11 @@ def main():
         "total_draws":len(states)*DRAWS*len(models),"models":models,
         "method":"Three-seed neural ensemble means with separate calibration residual path bootstrap. Nearest vehicle selected at origin before future completeness gate; CV vehicle forecast. Discrete 6 Hz center-distance event within 3 s, compared to observed centers at identical frames, including origin. Common test states, same RNG across model families.",
         "limitations":"Previously examined test clips, not independent site validation. Filtered trajectories may have upstream smoothing. Residual exchangeability and calibration guarantee unproven; CV vehicle uncertainty omitted. Center separation is not collision risk. No closed-loop esmini evaluation in this experiment."}
+    if args.esmini_lib:
+        if args.schema is None:raise ValueError("Schema required for feedback test")
+        from experiments.esmini_feedback import run_feedback
+        result["feedback"]=run_feedback(args.esmini_lib,args.schema,args.out.parent/"scenarios",states,te,ensembles,banks,scale)
+        print(json.dumps({"feedback":result["feedback"]}),flush=True)
     args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:result[k] for k in ["windows","eligible_interactions","exclusions","total_draws","models"]}),flush=True)
 if __name__=="__main__":main()

@@ -1,0 +1,7 @@
+# Experimental esmini feedback
+
+This test is distinct from the numerical Monte Carlo benchmark and real DriveInsight replay. It selects one moving-vehicle state per DUT test clip based on initial distance (not observed future outcome). An external controller receives the current simulated positions, uses the observed one-second pedestrian history plus subsequent simulator readbacks, predicts trajectories via CV or three-seed neural ensemble, bootstraps 128 calibration residual paths, and brakes if forecast 3 m proximity probability is >=0.2. The comparison is a coast policy. Braking deceleration is 3 m/s². All are experimental choices, not validated driving policy.
+
+The pedestrian's future positions are replayed from the measured DUT trajectory, not provided to the predictor as inputs. Vehicle response is a counterfactual point-dynamics integration, using the esmini v3.12.2 shared library's external-control API and step/readback checks. No map for DUT, no actual vehicle dynamics, no footprint collision test, no interactive pedestrian, no legality or safety certification. A successful process is insufficient: XML validation, simulation time, and command readback checks must pass. Only aggregate outputs are uploaded, no generated trajectory XML or raw data. New workflow results remain unverified until completion.
+
+API reference: https://github.com/esmini/esmini/blob/v3.12.2/EnvironmentSimulator/Libraries/esminiLib/esminiLib.hpp

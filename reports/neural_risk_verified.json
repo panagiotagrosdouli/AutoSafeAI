@@ -1,0 +1,450 @@
+{
+  "windows": {
+    "train": 3918,
+    "validation": 21,
+    "calibration": 562,
+    "test": 113
+  },
+  "eligible_interactions": 104,
+  "exclusions": {
+    "no_vehicle_at_origin": 9,
+    "nearest_vehicle_missing_future": 0
+  },
+  "total_draws": 312000,
+  "models": [
+    {
+      "model": "CV",
+      "training": [],
+      "forecast": [
+        {
+          "site": "all",
+          "horizon_s": 1.0008340283569641,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.11829359829425812,
+          "fde_m": 0.21294483542442322,
+          "track_macro_ade_m": 0.11234916001558304,
+          "track_macro_fde_m": 0.19956402480602264
+        },
+        {
+          "site": "all",
+          "horizon_s": 2.0016680567139282,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.2486685812473297,
+          "fde_m": 0.5114260911941528,
+          "track_macro_ade_m": 0.2312052845954895,
+          "track_macro_fde_m": 0.47223716974258423
+        },
+        {
+          "site": "all",
+          "horizon_s": 3.0025020850708923,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.4036695957183838,
+          "fde_m": 0.8548370599746704,
+          "track_macro_ade_m": 0.3724875748157501,
+          "track_macro_fde_m": 0.7836690545082092
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 1.0008340283569641,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.11256030946969986,
+          "fde_m": 0.20318183302879333,
+          "track_macro_ade_m": 0.10807428508996964,
+          "track_macro_fde_m": 0.1920560598373413
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 2.0016680567139282,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.23956094682216644,
+          "fde_m": 0.5015078783035278,
+          "track_macro_ade_m": 0.22510895133018494,
+          "track_macro_fde_m": 0.46728041768074036
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 3.0025020850708923,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.3950098752975464,
+          "fde_m": 0.8443379402160645,
+          "track_macro_ade_m": 0.3680533468723297,
+          "track_macro_fde_m": 0.7810935974121094
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 1.0008340283569641,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.127284437417984,
+          "fde_m": 0.2282549887895584,
+          "track_macro_ade_m": 0.12004392594099045,
+          "track_macro_fde_m": 0.2130783647298813
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 2.0016680567139282,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.2629510164260864,
+          "fde_m": 0.526979386806488,
+          "track_macro_ade_m": 0.24217870831489563,
+          "track_macro_fde_m": 0.4811592996120453
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 3.0025020850708923,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.41724950075149536,
+          "fde_m": 0.8713014125823975,
+          "track_macro_ade_m": 0.38046929240226746,
+          "track_macro_fde_m": 0.7883048057556152
+        }
+      ],
+      "calibration": {
+        "calibration_tracks": 204,
+        "nominal": 0.9,
+        "radius_m": 1.9291820526123047,
+        "test_window_coverage": 0.9026548672566371,
+        "test_track_coverage": 0.8714285714285714
+      },
+      "risk": [
+        {
+          "radius_m": 2,
+          "pairs": 104,
+          "observed_positive": 0,
+          "brier": 0.037498067307692305,
+          "mean_forecast_probability": 0.04760576923076923,
+          "sensitivity_at_half": null,
+          "specificity_at_half": 0.9615384615384616
+        },
+        {
+          "radius_m": 3,
+          "pairs": 104,
+          "observed_positive": 14,
+          "brier": 0.14372630769230768,
+          "mean_forecast_probability": 0.1372307692307692,
+          "sensitivity_at_half": 0.42857142857142855,
+          "specificity_at_half": 0.9
+        },
+        {
+          "radius_m": 4,
+          "pairs": 104,
+          "observed_positive": 27,
+          "brier": 0.11438642307692307,
+          "mean_forecast_probability": 0.23784615384615382,
+          "sensitivity_at_half": 0.7037037037037037,
+          "specificity_at_half": 0.935064935064935
+        }
+      ]
+    },
+    {
+      "model": "LSTM",
+      "training": [
+        {
+          "seed": 42,
+          "best_epoch": 6,
+          "validation_3s_macro_ade_m": 0.4364815354347229
+        },
+        {
+          "seed": 43,
+          "best_epoch": 6,
+          "validation_3s_macro_ade_m": 0.4372914135456085
+        },
+        {
+          "seed": 44,
+          "best_epoch": 7,
+          "validation_3s_macro_ade_m": 0.4372665584087372
+        }
+      ],
+      "forecast": [
+        {
+          "site": "all",
+          "horizon_s": 1.0008340283569641,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.11710955202579498,
+          "fde_m": 0.2097352296113968,
+          "track_macro_ade_m": 0.11127310991287231,
+          "track_macro_fde_m": 0.19603663682937622
+        },
+        {
+          "site": "all",
+          "horizon_s": 2.0016680567139282,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.24678775668144226,
+          "fde_m": 0.5084066987037659,
+          "track_macro_ade_m": 0.22890764474868774,
+          "track_macro_fde_m": 0.4679735600948334
+        },
+        {
+          "site": "all",
+          "horizon_s": 3.0025020850708923,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.40181732177734375,
+          "fde_m": 0.8531153202056885,
+          "track_macro_ade_m": 0.3698762357234955,
+          "track_macro_fde_m": 0.7807122468948364
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 1.0008340283569641,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.11133350431919098,
+          "fde_m": 0.1995765119791031,
+          "track_macro_ade_m": 0.10710711032152176,
+          "track_macro_fde_m": 0.18839706480503082
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 2.0016680567139282,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.23790442943572998,
+          "fde_m": 0.49886876344680786,
+          "track_macro_ade_m": 0.22311420738697052,
+          "track_macro_fde_m": 0.4634030759334564
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 3.0025020850708923,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.39363235235214233,
+          "fde_m": 0.8442960381507874,
+          "track_macro_ade_m": 0.3658631145954132,
+          "track_macro_fde_m": 0.779356837272644
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 1.0008340283569641,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.12616747617721558,
+          "fde_m": 0.22566594183444977,
+          "track_macro_ade_m": 0.11877192556858063,
+          "track_macro_fde_m": 0.20978783071041107
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 2.0016680567139282,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.26071837544441223,
+          "fde_m": 0.5233640074729919,
+          "track_macro_ade_m": 0.23933587968349457,
+          "track_macro_fde_m": 0.47620025277137756
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 3.0025020850708923,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.4146527349948883,
+          "fde_m": 0.8669455051422119,
+          "track_macro_ade_m": 0.3770998418331146,
+          "track_macro_fde_m": 0.7831519246101379
+        }
+      ],
+      "calibration": {
+        "calibration_tracks": 204,
+        "nominal": 0.9,
+        "radius_m": 1.9129315614700317,
+        "test_window_coverage": 0.9026548672566371,
+        "test_track_coverage": 0.8714285714285714
+      },
+      "risk": [
+        {
+          "radius_m": 2,
+          "pairs": 104,
+          "observed_positive": 0,
+          "brier": 0.037899865384615386,
+          "mean_forecast_probability": 0.047999999999999994,
+          "sensitivity_at_half": null,
+          "specificity_at_half": 0.9615384615384616
+        },
+        {
+          "radius_m": 3,
+          "pairs": 104,
+          "observed_positive": 14,
+          "brier": 0.1427243173076923,
+          "mean_forecast_probability": 0.13672115384615383,
+          "sensitivity_at_half": 0.42857142857142855,
+          "specificity_at_half": 0.9
+        },
+        {
+          "radius_m": 4,
+          "pairs": 104,
+          "observed_positive": 27,
+          "brier": 0.1134808076923077,
+          "mean_forecast_probability": 0.2384423076923077,
+          "sensitivity_at_half": 0.7037037037037037,
+          "specificity_at_half": 0.935064935064935
+        }
+      ]
+    },
+    {
+      "model": "Transformer",
+      "training": [
+        {
+          "seed": 42,
+          "best_epoch": 7,
+          "validation_3s_macro_ade_m": 0.4363574683666229
+        },
+        {
+          "seed": 43,
+          "best_epoch": 12,
+          "validation_3s_macro_ade_m": 0.4361172616481781
+        },
+        {
+          "seed": 44,
+          "best_epoch": 21,
+          "validation_3s_macro_ade_m": 0.428335577249527
+        }
+      ],
+      "forecast": [
+        {
+          "site": "all",
+          "horizon_s": 1.0008340283569641,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.11646304279565811,
+          "fde_m": 0.20805014669895172,
+          "track_macro_ade_m": 0.11075537651777267,
+          "track_macro_fde_m": 0.19485977292060852
+        },
+        {
+          "site": "all",
+          "horizon_s": 2.0016680567139282,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.2465064525604248,
+          "fde_m": 0.5082169771194458,
+          "track_macro_ade_m": 0.2285974770784378,
+          "track_macro_fde_m": 0.4675063490867615
+        },
+        {
+          "site": "all",
+          "horizon_s": 3.0025020850708923,
+          "windows": 113,
+          "tracks": 70,
+          "ade_m": 0.40246471762657166,
+          "fde_m": 0.8579270243644714,
+          "track_macro_ade_m": 0.3700474500656128,
+          "track_macro_fde_m": 0.7835869193077087
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 1.0008340283569641,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.11062304675579071,
+          "fde_m": 0.19864422082901,
+          "track_macro_ade_m": 0.10651704668998718,
+          "track_macro_fde_m": 0.18778392672538757
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 2.0016680567139282,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.23813733458518982,
+          "fde_m": 0.500698447227478,
+          "track_macro_ade_m": 0.2230067104101181,
+          "track_macro_fde_m": 0.4640777111053467
+        },
+        {
+          "site": "crosswalk",
+          "horizon_s": 3.0025020850708923,
+          "windows": 69,
+          "tracks": 45,
+          "ade_m": 0.3957594037055969,
+          "fde_m": 0.8552694320678711,
+          "track_macro_ade_m": 0.366804838180542,
+          "track_macro_fde_m": 0.7861208319664001
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 1.0008340283569641,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.12562119960784912,
+          "fde_m": 0.22280031442642212,
+          "track_macro_ade_m": 0.11838436871767044,
+          "track_macro_fde_m": 0.2075962871313095
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 2.0016680567139282,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.2596307694911957,
+          "fde_m": 0.5200074911117554,
+          "track_macro_ade_m": 0.23866085708141327,
+          "track_macro_fde_m": 0.4736779034137726
+        },
+        {
+          "site": "shared_space",
+          "horizon_s": 3.0025020850708923,
+          "windows": 44,
+          "tracks": 25,
+          "ade_m": 0.41297969222068787,
+          "fde_m": 0.8620946407318115,
+          "track_macro_ade_m": 0.3758840262889862,
+          "track_macro_fde_m": 0.7790257930755615
+        }
+      ],
+      "calibration": {
+        "calibration_tracks": 204,
+        "nominal": 0.9,
+        "radius_m": 1.9013811349868774,
+        "test_window_coverage": 0.9026548672566371,
+        "test_track_coverage": 0.8714285714285714
+      },
+      "risk": [
+        {
+          "radius_m": 2,
+          "pairs": 104,
+          "observed_positive": 0,
+          "brier": 0.037870980769230775,
+          "mean_forecast_probability": 0.04759615384615384,
+          "sensitivity_at_half": null,
+          "specificity_at_half": 0.9615384615384616
+        },
+        {
+          "radius_m": 3,
+          "pairs": 104,
+          "observed_positive": 14,
+          "brier": 0.14112115384615387,
+          "mean_forecast_probability": 0.13538461538461538,
+          "sensitivity_at_half": 0.42857142857142855,
+          "specificity_at_half": 0.9
+        },
+        {
+          "radius_m": 4,
+          "pairs": 104,
+          "observed_positive": 27,
+          "brier": 0.11127780769230769,
+          "mean_forecast_probability": 0.23961538461538462,
+          "sensitivity_at_half": 0.7037037037037037,
+          "specificity_at_half": 0.935064935064935
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "run_id": 50132886731,
+    "job_id": 154584662848,
+    "source_commit": "1731343c7562c2014bad812a17206254e5848065",
+    "scope": "Exact aggregate JSON printed by successful neural risk workflow; full provenance manifest is retained in workflow artifact."
+  }
+}
