@@ -8,7 +8,7 @@ import requests
 
 out=Path("runs/llm")
 out.mkdir(parents=True,exist_ok=True)
-model="qwen2.5:1.5b"
+model="qwen2.5:3b"
 query="Fußgängerüberwege Überqueren Fahrbahn ermöglichen"
 parser=argparse.ArgumentParser()
 parser.add_argument("--snapshot-on-network-error",action="store_true")
@@ -27,11 +27,11 @@ tags=requests.get("http://127.0.0.1:11434/api/tags",timeout=10)
 tags.raise_for_status()
 (out/"model_manifest.json").write_text(tags.text)
 try:
-    rule=formalize(model,"DE",query,documents=docs)
+    rule=formalize(model,"DE",query,documents=docs,trace=lambda raw:(out/"rule_raw.txt").write_text(raw))
     (out/"rule.json").write_text(json.dumps(rule,ensure_ascii=False,indent=2))
     report=json.loads(Path("reports/dut_llm_crossing_001.json").read_text())
     variants=[{"index":i,"label":r["label"],"speed_mps":r["vehicle_speed_mps"]} for i,r in enumerate(report["results"])]
-    result=ollama_json(model,"Choose a candidate index for a virtual crossing test. Return candidate_index and rationale. Do not claim legal compliance or invent speeds.",{"rule":rule,"variants":variants,"jurisdiction_warning":"DUT source in China; German rule is not applied to source observations."})
+    result=ollama_json(model,"Choose a candidate index for a virtual crossing test. Return candidate_index and rationale. Do not claim legal compliance or invent speeds.",{"rule":rule,"variants":variants,"jurisdiction_warning":"DUT source in China; German rule is not applied to source observations."},schema={"type":"object","properties":{"candidate_index":{"type":"integer","enum":list(range(len(variants)))},"rationale":{"type":"string"}},"required":["candidate_index","rationale"],"additionalProperties":False},trace=lambda raw:(out/"scenario_raw.txt").write_text(raw))
     i=result.get("candidate_index")
     if type(i) is not int or not 0<=i<len(variants):
         raise ValueError("Invalid candidate index")

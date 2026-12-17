@@ -1,0 +1,5 @@
+# Empirical probabilistic VRU prediction
+
+Run node experiments/dut_probabilistic.mjs after reviewing dataset terms. Training learns mean residual paths relative to a constant-velocity forecast in pedestrian-local coordinates and samples entire centered residual paths to preserve temporal dependence. Calibration uses track-level maximum residual over all eligible windows; the nominal 90% radius is a split-conformal-style order statistic. Clips are disjoint, but exchangeability across clips and sites is unproven. Report shows undercoverage, not a guarantee. Source is filtered pedestrian trajectories.
+
+For eligible test windows with synchronized measured vehicle trajectories, select the closest vehicle with complete future observations. Vehicle forecast uses its initial observed velocity, pedestrian forecast samples training residual paths. Compare disc center distance <=2 m within 3 s to actual synchronized center-distance observations. 1,000 draws per state, not 1,000 independent real events. All 15 observed outcomes are negative; report Brier scores as exploratory only. No real collision risk, no safety certification, no thesis-model claims.
