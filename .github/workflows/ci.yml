@@ -27,3 +27,4 @@ jobs:
       - run: python -m compileall -q experiments/integration
       - run: node --check experiments/dut_probabilistic.mjs
       - run: node --check experiments/dut_external_risk.mjs
+      - run: python -m py_compile experiments/neural_vru.py

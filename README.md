@@ -72,3 +72,9 @@ No invented observations, no precomputed fake metrics, no safety certification c
 ## Additional held-out risk evaluation
 
 [Executed risk report](reports/dut_external_risk.json): four additional clips, 104 eligible vehicle–pedestrian windows and 104,000 residual-bootstrap draws. Observed center-distance event counts at 2/3/4 m are 0/14/27. The probabilistic Brier score is descriptively lower than deterministic CV at all three radii; no statistical significance or collision-risk validation claimed. The dashboard now reads nine committed experiment reports. The source compatibility replay and latest dashboard checks are subject to Actions verification.
+
+## Verified integration and neural VRU benchmark
+
+[Integration run 50126261131](https://github.com/panagiotagrosdouli/AutoSafeAI/actions/runs/50126261131) completed successfully for all four jobs: local LLM, engine smoke, real-source compatibility replay and Chromium. Regular CI also passed. Replay uses a compatibility derivative of one real DriveInsight scenario; this does not establish closed-loop AV safety.
+
+[Neural VRU benchmark](docs/NEURAL_VRU.md) adds LSTM and Transformer residual forecasts on the 28 DUT pedestrian clips, a fixed 21/3/4 clip split, three seeds per architecture and a common CV baseline. Results are not yet verified; see [Neural VRU benchmark workflow](.github/workflows/neural-vru.yml) and its aggregate artifact in Actions. No synthetic data or scores are substituted for missing output.
