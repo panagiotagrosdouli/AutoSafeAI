@@ -31,3 +31,5 @@ jobs:
       - run: python -m py_compile experiments/neural_risk.py
       - run: python -m py_compile experiments/esmini_feedback.py
       - run: node --check experiments/opendrive_lane_audit.mjs
+      - run: node --check experiments/dut_site_generalization.mjs
+      - run: python -m py_compile experiments/neural_site_generalization.py
