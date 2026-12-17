@@ -38,3 +38,8 @@ For inD, obtain access separately; no restricted raw data may be uploaded here. 
 - ASAM OpenSCENARIO XML: https://www.asam.net/standards/detail/openscenario-xml/ — planned integration; not yet validated.
 
 No invented observations, no precomputed fake metrics, no safety certification claims. Simulated counterfactuals are explicitly labelled. DUT is a Chinese campus dataset, not evidence for German law compliance or for transfer between distinct intersections. Current sample size is small. Actual German traffic data, road geometry, simulator integration, independent validation and full scenario generation remain necessary. Raw data and runs are ignored by Git.
+
+## Cross-site transfer and OpenX update
+
+- [Six-file DriveInsight cross-site experiment](reports/driveinsight_transfer.json): 42 trajectory instances, 855 waypoints from Zlín and Taitō. Empirical speed quantile mapping worsened the file-disjoint evaluation error in both directions. Shared within-site timestamp metadata prevents claiming independent recordings. [Reproduction script](experiments/driveinsight_transfer.mjs).
+- [ASAM OpenSCENARIO 1.0 ingestion and schema validator](autosafe/openx.py), with [OpenX limitations and instructions](docs/OPENX.md). Actual schema execution and simulator integration are still pending.
