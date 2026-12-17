@@ -1,0 +1,33 @@
+{
+  "scenario_id": "DUT-LLM-crossing-001",
+  "authoring": "ChatGPT LLM authored this proposal using retrieved empirical safety analysis and German official StVO §26. Not produced by the local Ollama CLI.",
+  "source": {
+    "dataset": "DUT",
+    "commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+    "recording": "intersection_01",
+    "vehicle_id": "1",
+    "pedestrian_id": "11",
+    "frame": 134,
+    "selection": "smallest strictly positive 2m TTC proxy among evaluated candidates"
+  },
+  "law_reference": {
+    "jurisdiction": "DE",
+    "url": "https://www.gesetze-im-internet.de/stvo_2013/__26.html",
+    "section": "§26(1)",
+    "intent": "For an identifiable crossing intention at a marked crossing, allow pedestrians to cross; approach moderately and wait if necessary.",
+    "applicability_to_source": "unknown/not assessed; source data from China, no German legal compliance claim"
+  },
+  "description": "Construct a virtual vehicle–pedestrian interaction by preserving their measured positions and velocity directions and testing vehicle approach speeds from the observed recording's empirical speed quartiles. Keep pedestrian velocity fixed at the measured value; evaluate proximity under constant velocities.",
+  "generation": {
+    "vehicle_speed_quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "include_observed_speed": true,
+    "forecast_horizon_s": 5,
+    "proximity_radius_m": 2,
+    "model": "constant velocity counterfactual, no controller"
+  },
+  "status": "LLM-authored, data-anchored counterfactual proposal; not regulatory or physical validation"
+}

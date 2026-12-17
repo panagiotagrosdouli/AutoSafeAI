@@ -1,0 +1,43 @@
+{
+  "scenario_id": "DUT-LLM-crossing-001",
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "source_blobs": {
+    "ped": "7501f64e0754e41ef0f64d194cf4e23415aa799c",
+    "veh": "d14eda5b44f48fd46c2e39729c2d7c896d02dda5"
+  },
+  "observed_frame": 134,
+  "initial_center_separation_m": 10.95853500178557,
+  "pedestrian_speed_mps": 1.6770456822370272,
+  "empirical_speed_rows": 290,
+  "results": [
+    {
+      "label": "observed",
+      "vehicle_speed_mps": 2.9606335780535353,
+      "minimum_predicted_center_separation_m": 1.844240059159941,
+      "time_to_closest_approach_s": 2.329274307838009,
+      "disc_entry_ttc_s": 2.1624189424498046
+    },
+    {
+      "label": "empirical_q0.25",
+      "vehicle_speed_mps": 2.786628925392249,
+      "minimum_predicted_center_separation_m": 1.842346728546428,
+      "time_to_closest_approach_s": 2.4201480325947795,
+      "disc_entry_ttc_s": 2.2457807033772696
+    },
+    {
+      "label": "empirical_q0.5",
+      "vehicle_speed_mps": 2.9661331373434408,
+      "minimum_predicted_center_separation_m": 1.8442975851072967,
+      "time_to_closest_approach_s": 2.326513289278229,
+      "disc_entry_ttc_s": 2.159885086833385
+    },
+    {
+      "label": "empirical_q0.75",
+      "vehicle_speed_mps": 3.1347796141224222,
+      "minimum_predicted_center_separation_m": 1.8459977766925537,
+      "time_to_closest_approach_s": 2.244911872886939,
+      "disc_entry_ttc_s": 2.0849686728668404
+    }
+  ],
+  "scope": "Counterfactual analytical predictions on measured initial conditions; no physical collisions, real AV controller, map feasibility, or legal compliance verified."
+}
