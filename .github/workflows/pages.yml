@@ -17,7 +17,7 @@ jobs:
       - run: |
           mkdir -p site/dashboard site/reports
           cp dashboard/index.html dashboard/style.css dashboard/app.js site/dashboard/
-          for n in dut_observed_summary dut_safety_proxies driveinsight_transfer opendrive_transfer dut_executed_experiment dut_llm_crossing_001 dut_vru_benchmark dut_probabilistic dut_external_risk; do cp "reports/$n.json" site/reports/; done
+          for n in dut_observed_summary dut_safety_proxies driveinsight_transfer opendrive_transfer dut_executed_experiment dut_llm_crossing_001 dut_vru_benchmark dut_probabilistic dut_external_risk neural_vru_verified; do cp "reports/$n.json" site/reports/; done
           printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./dashboard/"><title>AutoSafeAI</title><a href="./dashboard/">Open dashboard</a>' > site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:

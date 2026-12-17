@@ -1,0 +1,106 @@
+{
+  "windows": {
+    "train": 4480,
+    "validation": 21,
+    "test": 113
+  },
+  "summary": [
+    {
+      "site": "all",
+      "horizon_s": 1.0008340283569641,
+      "windows": 113,
+      "tracks": 70,
+      "model": "ResidualLSTM",
+      "ade_m_mean": 0.11864728232224782,
+      "ade_m_seed_sd": 0.0008120583674504024,
+      "fde_m_mean": 0.2116724799076716,
+      "fde_m_seed_sd": 0.0009333351008386379,
+      "track_macro_ade_m_mean": 0.11280771593252818,
+      "track_macro_ade_m_seed_sd": 0.0006949543833642332,
+      "track_macro_fde_m_mean": 0.198570782939593,
+      "track_macro_fde_m_seed_sd": 0.0008729786723838021
+    },
+    {
+      "site": "all",
+      "horizon_s": 2.0016680567139282,
+      "windows": 113,
+      "tracks": 70,
+      "model": "ResidualLSTM",
+      "ade_m_mean": 0.24812602003415427,
+      "ade_m_seed_sd": 0.0009834395048883826,
+      "fde_m_mean": 0.509118914604187,
+      "fde_m_seed_sd": 0.00018964542002528593,
+      "track_macro_ade_m_mean": 0.23049601912498474,
+      "track_macro_ade_m_seed_sd": 0.0008966537996175604,
+      "track_macro_fde_m_mean": 0.46889538566271466,
+      "track_macro_fde_m_seed_sd": 0.00032541921584871653
+    },
+    {
+      "site": "all",
+      "horizon_s": 3.0025020850708923,
+      "windows": 113,
+      "tracks": 70,
+      "model": "ResidualLSTM",
+      "ade_m_mean": 0.402658611536026,
+      "ade_m_seed_sd": 0.0016928900939043815,
+      "fde_m_mean": 0.8525786201159159,
+      "fde_m_seed_sd": 0.0037684841046768994,
+      "track_macro_ade_m_mean": 0.37111754218737286,
+      "track_macro_ade_m_seed_sd": 0.001505769022935876,
+      "track_macro_fde_m_mean": 0.7804010709126791,
+      "track_macro_fde_m_seed_sd": 0.0036101750728660437
+    },
+    {
+      "site": "all",
+      "horizon_s": 1.0008340283569641,
+      "windows": 113,
+      "tracks": 70,
+      "model": "ResidualTransformer",
+      "ade_m_mean": 0.1203775554895401,
+      "ade_m_seed_sd": 0.000439600347357221,
+      "fde_m_mean": 0.21289577583471933,
+      "fde_m_seed_sd": 0.00040492813106728803,
+      "track_macro_ade_m_mean": 0.1140688384572665,
+      "track_macro_ade_m_seed_sd": 0.0005609252009620702,
+      "track_macro_fde_m_mean": 0.19910243650277457,
+      "track_macro_fde_m_seed_sd": 0.000621131348097007
+    },
+    {
+      "site": "all",
+      "horizon_s": 2.0016680567139282,
+      "windows": 113,
+      "tracks": 70,
+      "model": "ResidualTransformer",
+      "ade_m_mean": 0.25286678473154706,
+      "ade_m_seed_sd": 0.002105851146223004,
+      "fde_m_mean": 0.5196459293365479,
+      "fde_m_seed_sd": 0.006478451739221702,
+      "track_macro_ade_m_mean": 0.2342589795589447,
+      "track_macro_ade_m_seed_sd": 0.0020070886983637333,
+      "track_macro_fde_m_mean": 0.4776264230410258,
+      "track_macro_fde_m_seed_sd": 0.006707625998307241
+    },
+    {
+      "site": "all",
+      "horizon_s": 3.0025020850708923,
+      "windows": 113,
+      "tracks": 70,
+      "model": "ResidualTransformer",
+      "ade_m_mean": 0.4101037581761678,
+      "ade_m_seed_sd": 0.004471390506975108,
+      "fde_m_mean": 0.868831992149353,
+      "fde_m_seed_sd": 0.01060479042523954,
+      "track_macro_ade_m_mean": 0.3769424657026927,
+      "track_macro_ade_m_seed_sd": 0.0038989120640634143,
+      "track_macro_fde_m_mean": 0.7928110361099243,
+      "track_macro_fde_m_seed_sd": 0.00911284390573163
+    }
+  ],
+  "provenance": {
+    "run_id": 50128174806,
+    "job_id": 154567986261,
+    "source_commit": "9c966db6604d8fc9cca40a67f26829ebc901a703",
+    "artifact_id": 17151780274,
+    "scope": "Exact aggregate metrics printed in successful workflow log. Full baseline and per-seed report is in original artifact, not reproduced here."
+  }
+}

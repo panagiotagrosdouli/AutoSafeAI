@@ -41,7 +41,7 @@ def fetch(root,clip):
     return p,{"clip":clip,"url":url,"sha256":hashlib.sha256(data).hexdigest(),"git_blob_sha1":hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()}
 
 def build(root,clips):
-    x,y,cv,groups,sites,manifest=[],[],[],[],[],[]
+    x,y,cv,groups,sites,manifest,origins,rotations,origin_frames,clips_out=[],[],[],[],[],[],[],[],[],[]
     for clip in clips:
         p,m=fetch(root,clip)
         d=pd.read_csv(p,usecols=["id","frame","x_est","y_est"])
@@ -66,13 +66,14 @@ def build(root,clips):
                     base=np.arange(STEP,FUTURE+1,STEP)[:,None]/FPS*v
                     x.append(past);y.append(future);cv.append(base)
                     groups.append(f"{clip}:{aid}")
+                    origins.append(xy[i].copy());rotations.append(R);origin_frames.append(frames[i]);clips_out.append(clip)
                     sites.append("crosswalk" if clip.startswith("intersection") else "shared_space")
         m.update(rows=len(d),tracks=int(d.id.nunique()),windows=len(x)-start)
         manifest.append(m)
     if not x:
         raise ValueError("No complete windows")
     return {"x":np.asarray(x,dtype=np.float32),"y":np.asarray(y,dtype=np.float32),
-            "cv":np.asarray(cv,dtype=np.float32),"groups":np.array(groups),"sites":np.array(sites),"manifest":manifest}
+            "cv":np.asarray(cv,dtype=np.float32),"groups":np.array(groups),"sites":np.array(sites),"manifest":manifest,"origins":np.asarray(origins),"rotations":np.asarray(rotations),"origin_frames":np.asarray(origin_frames),"clips":np.asarray(clips_out)}
 
 class ResidualLSTM(nn.Module):
     def __init__(self):
@@ -121,7 +122,7 @@ def metrics(d,pred):
                  "track_macro_fde_m":float(np.mean([fde[g==a].mean() for a in set(g)]))})
     return out
 
-def train_one(model_class,seed,tr,va,te,scale,epochs):
+def train_one(model_class,seed,tr,va,te,scale,epochs,*,return_model=False):
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
     gen=torch.Generator().manual_seed(seed)
     model=model_class()
@@ -144,6 +145,7 @@ def train_one(model_class,seed,tr,va,te,scale,epochs):
         if epoch-best_epoch>=5:break
     if best is None:raise ValueError("No valid checkpoint")
     model.load_state_dict(best)
+    if return_model:return model,best_epoch,best_loss
     return {"model":model_class.__name__,"seed":seed,"parameters":sum(p.numel() for p in model.parameters()),
             "best_epoch":best_epoch,"validation_3s_macro_ade_m":best_loss,"history":history,
             "test":metrics(te,predict(model,te,scale))}
