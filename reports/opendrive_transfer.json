@@ -1,0 +1,92 @@
+{
+  "method": "Reference-line projection and normalized longitudinal progress between observed single-road track extents; transfer lateral deviations around target observed median offset. Line/arc/spiral reference curves integrated with <=0.25m steps; selection uses heading and monotonic progress. Target exemplar is used for adaptation, not independent validation.",
+  "maps": {
+    "cz_zlin": {
+      "path": "database/cz_zlin/cz_zlin.xodr",
+      "blob_sha": "4d29f863cc167c2feecc48b01c3337bd383279c9",
+      "roads": 19,
+      "reference_segments": 97
+    },
+    "jp_taito": {
+      "path": "database/jp_taito/jp_taito.xodr",
+      "blob_sha": "71f6d1d1c89f2cc9ae3e24964b090ecb2243db54",
+      "roads": 27,
+      "reference_segments": 138
+    }
+  },
+  "scenarios": [
+    {
+      "site": "cz_zlin",
+      "id": 2559,
+      "path": "database/cz_zlin/2559_scenario.xosc",
+      "sha": "033d9547316778750ba6a484437a2c80a899cb85"
+    },
+    {
+      "site": "cz_zlin",
+      "id": 2899,
+      "path": "database/cz_zlin/2899_scenario.xosc",
+      "sha": "d6affe05fbc2f8ad2f95302a1ea5b34e8178bfe9"
+    },
+    {
+      "site": "cz_zlin",
+      "id": 113,
+      "path": "database/cz_zlin/113_scenario.xosc",
+      "sha": "b075cee38d5a689a4229261e093f2de888fb8034"
+    },
+    {
+      "site": "jp_taito",
+      "id": 2800,
+      "path": "database/jp_taito/2800_scenario.xosc",
+      "sha": "94de8cca35e80e59914b8c553544ed7dd86ca1d7"
+    },
+    {
+      "site": "jp_taito",
+      "id": 3816,
+      "path": "database/jp_taito/3816_scenario.xosc",
+      "sha": "2a19deba5b89ba43187410223fd947cdc8212673"
+    },
+    {
+      "site": "jp_taito",
+      "id": 6305,
+      "path": "database/jp_taito/6305_scenario.xosc",
+      "sha": "27118119f5e6517d3ab5beb449f52f7903ec79ab"
+    }
+  ],
+  "qualified_tracks_by_site": {
+    "cz_zlin": 1,
+    "jp_taito": 2
+  },
+  "source": {
+    "site": "cz_zlin",
+    "scenario_id": 2559,
+    "road_id": "0",
+    "track": "Trajectory_track_car_2581.0",
+    "vertices": 14,
+    "reference_offset_m": 6.694479619722063,
+    "mean_abs_offset_deviation_m": 0.3051037198768968,
+    "mean_heading_mismatch_rad": 0.06580934120234004,
+    "progress_m": 14.86026904413507,
+    "path_length_m": 14.89686926568185
+  },
+  "target_exemplar": {
+    "site": "jp_taito",
+    "scenario_id": 6305,
+    "road_id": "0",
+    "track": "Trajectory_track_car_6376.0",
+    "vertices": 21,
+    "reference_offset_m": -5.045258920078198,
+    "mean_abs_offset_deviation_m": 0.30250770122813914,
+    "mean_heading_mismatch_rad": 0.07332750776495678,
+    "progress_m": 15.133726764297137,
+    "path_length_m": 15.178154954572605
+  },
+  "transfer": {
+    "vertices": 14,
+    "path_length_m": 15.169667480324762,
+    "progress_scale": 1.0184019360181096,
+    "max_reference_roundtrip_error_m": 1.432144669219779e-14,
+    "mean_reference_roundtrip_error_m": 6.1059379280042264e-15,
+    "source_duration_s": 3.25
+  },
+  "limitations": "Road reference only, no lane boundaries, driving direction legality, footprint, junction connectors, multi-agent interactions, or independent target validation. Roundtrip is numerical consistency, not physical accuracy. Source/target examples selected for fit; mapped path is generated, not observed."
+}
