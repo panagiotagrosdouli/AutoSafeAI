@@ -1,0 +1,57 @@
+{
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "data": "DUT real measured observations, no synthetic inputs",
+  "forecast": {
+    "horizon_s": 1.0008340283569641,
+    "model": "constant velocity",
+    "by_recording": {
+      "intersection_01": {
+        "windows": 65,
+        "mean_endpoint_error_m": 0.19955928958342717
+      },
+      "intersection_02": {
+        "windows": 19,
+        "mean_endpoint_error_m": 0.14806016941641006
+      }
+    }
+  },
+  "driver_model": {
+    "calibration_recording": "intersection_01",
+    "holdout_recording": "intersection_02",
+    "train_pairs": 13,
+    "test_pairs": 24,
+    "intercept": -0.2403705950986264,
+    "gap_coefficient": 0.07958601334697714,
+    "speed_coefficient": -0.040477975238981376,
+    "holdout_accel_mae_mps2": 0.2158430714177746
+  },
+  "monte_carlo": {
+    "label": "SIMULATED counterfactual center-distance events, not physical collisions or observed crash rate",
+    "seed": 42,
+    "threshold_m": 2,
+    "horizon_s": 4,
+    "dt_s": 0.1,
+    "braking_assumption": "if center separation <6m, request at least 3m/s² deceleration; not a measured AV",
+    "human": {
+      "runs": 1000,
+      "events": 0,
+      "conditional_event_fraction": 0,
+      "wilson_95": [
+        2.168404344971009e-19,
+        0.0038267584855551234
+      ],
+      "mean_min_center_distance_m": 5.10345019196895
+    },
+    "braking_baseline": {
+      "runs": 1000,
+      "events": 138,
+      "conditional_event_fraction": 0.138,
+      "wilson_95": [
+        0.11800457326997434,
+        0.16076599987356766
+      ],
+      "mean_min_center_distance_m": 4.84758829249258
+    }
+  },
+  "limitations": "Two clips from one site; small exploratory sample. Constant-heading vehicle, constant-velocity VRU, no map or footprints; intervals represent simulation sampling only. Do not extrapolate to real collision risk."
+}
