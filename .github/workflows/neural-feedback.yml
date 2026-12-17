@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'experiments/esmini_feedback.py'
+      - 'experiments/neural_risk.py'
       - '.github/workflows/neural-feedback.yml'
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
           LIB=$(find -L /tmp/esmini -name libesminiLib.so -type f -print -quit)
           test -n "$LIB"
           ldd "$LIB"
-          python -m experiments.neural_risk --esmini-lib "$LIB" --schema data/schema/OpenSCENARIOv1.0.xsd --out runs/feedback/report.json
+          python -m experiments.neural_risk --esmini-lib "$LIB" --schema data/schema/OpenSCENARIOv1.0.xsd --all-feedback-cases --out runs/feedback/report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

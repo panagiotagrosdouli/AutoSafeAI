@@ -119,7 +119,8 @@ def one(engine,path,state,te,models,bank,scale,policy):
         if min(ego,ped)<0:raise RuntimeError("Missing simulator entity")
         speed=max(0.,state["vehicle_speed"])
         engine.write(ego,ego0,speed,heading);engine.write(ped,origin,0.,0.)
-        min_dist=float(np.linalg.norm(ego0-origin));brakes=0;maximum_tracking_error=0.;peak_probability=0.
+        min_dist=float(np.linalg.norm(ego0-origin));initial_distance=min_dist
+        brakes=0;maximum_tracking_error=0.;peak_probability=0.;inside_steps=0;distance_travelled=0.
         for k,target in enumerate(observed):
             ep,actual_speed,_=engine.read(ego);pp,_,_=engine.read(ped)
             # Sensor state is supplied by esmini, not a future pedestrian label.
@@ -135,7 +136,7 @@ def one(engine,path,state,te,models,bank,scale,policy):
                 probability=float(np.mean(minimum<=RADIUS))
             braking=policy!="coast" and probability>=PROB_THRESHOLD
             peak_probability=max(peak_probability,probability)
-            brakes+=int(braking)
+            brakes+=int(braking and actual_speed>1e-8)
             speed=max(0.,actual_speed-DECEL*DT) if braking else max(0.,actual_speed)
             next_ego=ep+(actual_speed+speed)*.5*DT*direction
             dp=target-pp;ped_speed=float(np.linalg.norm(dp)/DT)
@@ -148,31 +149,84 @@ def one(engine,path,state,te,models,bank,scale,policy):
             maximum_tracking_error=max(maximum_tracking_error,error)
             if error>.10:raise RuntimeError(f"Simulator rejected commanded position: {error}")
             past.append(p)
-            min_dist=min(min_dist,float(np.linalg.norm(e-p)))
+            separation=float(np.linalg.norm(e-p))
+            min_dist=min(min_dist,separation);inside_steps+=int(separation<=RADIUS)
+            distance_travelled+=float(np.linalg.norm(e-ep))
         elapsed=lib.SE_GetSimulationTime()
         if abs(elapsed-H*DT)>.1:raise RuntimeError("Unexpected simulation duration")
         return {"policy":policy,"steps":H,"simulated_s":elapsed,"min_center_distance_m":min_dist,
                 "proximity_at_3m":min_dist<=RADIUS,"braking_steps":brakes,"peak_forecast_probability":peak_probability,
-                "final_speed_mps":speed,"max_command_readback_error_m":maximum_tracking_error}
+                "final_speed_mps":speed,"max_command_readback_error_m":maximum_tracking_error,
+                "initially_inside":initial_distance<=RADIUS,"new_entry":initial_distance>RADIUS and min_dist<=RADIUS,
+                "inside_sampled_duration_s":inside_steps*DT,"distance_travelled_m":distance_travelled}
     finally:lib.SE_Close()
 
-def run_feedback(library,schema,out,states,te,ensembles,banks,scale):
+def summarize(results):
+    """Paired descriptive metrics, with all eligible cases and pre-entry subset."""
+    labels=["coast","CV","LSTM","Transformer"]
+    by_id={}
+    for row in results:
+        case=by_id.setdefault(row["case_index"],{})
+        if row["policy"] in case:raise ValueError("Duplicate policy")
+        case[row["policy"]]=row
+    if any(set(case)!=set(labels) for case in by_id.values()):
+        raise ValueError("Incomplete paired cases")
+    def mean(a):return float(np.mean(a)) if len(a) else None
+    summary=[]
+    for label in labels:
+        rows=[c[label] for c in by_id.values()]
+        outside=[r for r in rows if not r["initially_inside"]]
+        summary.append({"policy":label,"cases":len(rows),"initially_inside":len(rows)-len(outside),
+            "all_proximity_events":sum(r["proximity_at_3m"] for r in rows),
+            "outside_at_origin":len(outside),"new_entries":sum(r["new_entry"] for r in outside),
+            "new_entry_fraction":mean([r["new_entry"] for r in outside]),
+            "mean_min_distance_m":mean([r["min_center_distance_m"] for r in rows]),
+            "mean_inside_sampled_duration_s":mean([r["inside_sampled_duration_s"] for r in rows]),
+            "mean_distance_travelled_m":mean([r["distance_travelled_m"] for r in rows]),
+            "mean_final_speed_mps":mean([r["final_speed_mps"] for r in rows]),
+            "cases_with_effective_braking":sum(r["braking_steps"]>0 for r in rows)})
+    comparisons=[]
+    for label,reference in [("CV","coast"),("LSTM","coast"),("Transformer","coast"),("LSTM","CV"),("Transformer","CV")]:
+        pairs=[(c[label],c[reference]) for c in by_id.values()]
+        outside=[(a,b) for a,b in pairs if not a["initially_inside"]]
+        clips=sorted({a["clip"] for a,b in pairs})
+        # Differences are clustered by clip and reported, not treated as IID cases.
+        differences=[{"clip":clip,"cases":sum(a["clip"]==clip for a,b in pairs),
+          "mean_min_distance_delta_m":mean([a["min_center_distance_m"]-b["min_center_distance_m"] for a,b in pairs if a["clip"]==clip]),
+          "mean_inside_duration_delta_s":mean([a["inside_sampled_duration_s"]-b["inside_sampled_duration_s"] for a,b in pairs if a["clip"]==clip])} for clip in clips]
+        comparisons.append({"policy":label,"reference":reference,
+          "paired_cases":len(pairs),"outside_at_origin":len(outside),
+          "new_entries_avoided":sum(b["new_entry"] and not a["new_entry"] for a,b in outside),
+          "new_entries_introduced":sum(a["new_entry"] and not b["new_entry"] for a,b in outside),
+          "mean_min_distance_delta_m":mean([a["min_center_distance_m"]-b["min_center_distance_m"] for a,b in pairs]),
+          "mean_inside_duration_delta_s":mean([a["inside_sampled_duration_s"]-b["inside_sampled_duration_s"] for a,b in pairs]),
+          "mean_distance_travelled_delta_m":mean([a["distance_travelled_m"]-b["distance_travelled_m"] for a,b in pairs]),
+          "clip_macro_min_distance_delta_m":mean([r["mean_min_distance_delta_m"] for r in differences]),
+          "by_clip":differences})
+    return {"by_policy":summary,"paired_comparisons":comparisons,
+       "inference":"Descriptive within-state contrasts and clip means. Only four reused recording clips from two sites; no credible independent-cluster significance test or population inference."}
+
+def run_feedback(library,schema,out,states,te,ensembles,banks,scale,*,all_cases=False):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     engine=Engine(library);results=[]
-    # One state per clip selected by smallest initial separation, not the observed outcome.
-    for clip in sorted({s["clip"] for s in states}):
-        possible=[s for s in states if s["clip"]==clip and s["vehicle_speed"]>=.5]
-        if not possible:continue
-        state=min(possible,key=lambda s:(s["initial"],s["i"]))
-        path=out/(clip+".xosc")
+    eligible=[s for s in states if s["vehicle_speed"]>=.5]
+    if all_cases:
+        selected=sorted(eligible,key=lambda s:(s["clip"],s["i"]))
+    else:
+        selected=[min([s for s in eligible if s["clip"]==clip],key=lambda s:(s["initial"],s["i"])) for clip in sorted({s["clip"] for s in eligible})]
+    for state in selected:
+        clip=state["clip"]
+        path=out/(clip+"_"+str(state["i"])+".xosc")
         scenario(path,state["vehicle_origin"],state["origin"],state["vehicle_heading"])
         validation=validate_xosc(path,schema)
         if not validation["schema_valid"]:raise ValueError(str(validation["errors"]))
         for policy in ["coast","CV","LSTM","Transformer"]:
             result=one(engine,path,state,te,ensembles.get(policy,[]),banks.get(policy,banks["CV"]),scale,policy)
-            result.update(clip=clip,frame=state["frame"],initial_distance_m=state["initial"],scenario_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            result.update(case_index=state["i"],clip=clip,frame=state["frame"],initial_distance_m=state["initial"],scenario_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             results.append(result)
     if not results:raise ValueError("No eligible feedback cases")
-    return {"results":results,"cases":len(results)//4,"engine_sha256":hashlib.sha256(Path(library).read_bytes()).hexdigest(),
+    return {"results":results,"cases":len(results)//4,"selection":"all eligible moving vehicle states" if all_cases else "one state per clip with smallest initial separation",
+      "exclusions":{"vehicle_speed_below_0_5_mps":len(states)-len(eligible)},
+      "summary":summarize(results),"engine_sha256":hashlib.sha256(Path(library).read_bytes()).hexdigest(),
       "parameters":{"dt_s":DT,"radius_m":RADIUS,"probability_threshold":PROB_THRESHOLD,"deceleration_mps2":DECEL,"draws_per_control_step":128},
-      "scope":"Real esmini API feedback and externally integrated point dynamics. Pedestrian replay is fixed observed future; vehicle response is counterfactual. No road map, physical footprint, reactive pedestrian, production controller, or legal compliance. Initial-case selection is exploratory."}
+      "scope":"Real esmini API feedback and externally integrated point dynamics. Pedestrian replay is fixed observed future; vehicle response is counterfactual. No road map, physical footprint, reactive pedestrian, production controller, or legal compliance. Sampled duration is a discrete right-endpoint approximation."}

@@ -84,6 +84,7 @@ def main():
     parser.add_argument("--out",type=Path,default=Path("runs/neural_risk/report.json"))
     parser.add_argument("--esmini-lib",type=Path)
     parser.add_argument("--schema",type=Path)
+    parser.add_argument("--all-feedback-cases",action="store_true")
     args=parser.parse_args();args.data.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(2);torch.use_deterministic_algorithms(True)
     assert len(set(sum(SPLITS.values(),[])))==sum(map(len,SPLITS.values()))
@@ -117,8 +118,9 @@ def main():
     if args.esmini_lib:
         if args.schema is None:raise ValueError("Schema required for feedback test")
         from experiments.esmini_feedback import run_feedback
-        result["feedback"]=run_feedback(args.esmini_lib,args.schema,args.out.parent/"scenarios",states,te,ensembles,banks,scale)
-        print(json.dumps({"feedback":result["feedback"]}),flush=True)
+        result["feedback"]=run_feedback(args.esmini_lib,args.schema,args.out.parent/"scenarios",states,te,ensembles,banks,scale,all_cases=args.all_feedback_cases)
+        report={k:v for k,v in result["feedback"].items() if k!="results"}
+        print(json.dumps({"feedback_summary":report}),flush=True)
     args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:result[k] for k in ["windows","eligible_interactions","exclusions","total_draws","models"]}),flush=True)
 if __name__=="__main__":main()
