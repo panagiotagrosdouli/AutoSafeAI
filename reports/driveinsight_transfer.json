@@ -1,0 +1,124 @@
+{
+  "method": "Per-track path-length/time speed from world-position vertices; empirical quantile mapping trained on two scenarios per site, evaluated on one separate scenario per site. 19 quantiles 0.05..0.95. All trajectory categories pooled; not matched individual drivers. Convenience sample selected by small file size, not representative; overlapping recordings not ruled out; no full geometry transfer or law assessment.",
+  "source_commit": "84ae26819cd727d2a0c3a139a5ed09bd63f91c1e",
+  "sites": {
+    "cz_zlin": {
+      "train_scenarios": [
+        2559,
+        2899
+      ],
+      "test_scenarios": [
+        113
+      ],
+      "train_tracks": 10,
+      "test_tracks": 5,
+      "mean_train_speed_mps": 5.681981450394993,
+      "mean_test_speed_mps": 12.065484579057877
+    },
+    "jp_taito": {
+      "train_scenarios": [
+        2800,
+        3816
+      ],
+      "test_scenarios": [
+        6305
+      ],
+      "train_tracks": 17,
+      "test_tracks": 10,
+      "mean_train_speed_mps": 9.697544106101688,
+      "mean_test_speed_mps": 3.9658852987604787
+    }
+  },
+  "files": [
+    {
+      "site": "cz_zlin",
+      "id": 2559,
+      "path": "database/cz_zlin/2559_scenario.xosc",
+      "blob_sha": "033d9547316778750ba6a484437a2c80a899cb85",
+      "metadata_blob_sha": "4a3a0c8db88168519861547c1910978e8a35a5da",
+      "camera": "cz_zlin",
+      "date": "2025-10-16T18:21:45+00:00",
+      "road": "Tř. Tomáše Bati / Osvoboditelů",
+      "tracks": 5,
+      "vertices": 88
+    },
+    {
+      "site": "cz_zlin",
+      "id": 2899,
+      "path": "database/cz_zlin/2899_scenario.xosc",
+      "blob_sha": "d6affe05fbc2f8ad2f95302a1ea5b34e8178bfe9",
+      "metadata_blob_sha": "4a3a0c8db88168519861547c1910978e8a35a5da",
+      "camera": "cz_zlin",
+      "date": "2025-10-16T18:21:45+00:00",
+      "road": "Tř. Tomáše Bati / Osvoboditelů",
+      "tracks": 5,
+      "vertices": 110
+    },
+    {
+      "site": "cz_zlin",
+      "id": 113,
+      "path": "database/cz_zlin/113_scenario.xosc",
+      "blob_sha": "b075cee38d5a689a4229261e093f2de888fb8034",
+      "metadata_blob_sha": "4a3a0c8db88168519861547c1910978e8a35a5da",
+      "camera": "cz_zlin",
+      "date": "2025-10-16T18:21:45+00:00",
+      "road": "Tř. Tomáše Bati / Osvoboditelů",
+      "tracks": 5,
+      "vertices": 108
+    },
+    {
+      "site": "jp_taito",
+      "id": 2800,
+      "path": "database/jp_taito/2800_scenario.xosc",
+      "blob_sha": "94de8cca35e80e59914b8c553544ed7dd86ca1d7",
+      "metadata_blob_sha": "d00ae37183ab21a9f6b13caf81db79a7ab9b6806",
+      "camera": "jp_taito",
+      "date": "2025-10-07T15:51:32+00:00",
+      "road": "Meiji-dori Ave / Minowa Crossing Gate",
+      "tracks": 7,
+      "vertices": 141
+    },
+    {
+      "site": "jp_taito",
+      "id": 3816,
+      "path": "database/jp_taito/3816_scenario.xosc",
+      "blob_sha": "2a19deba5b89ba43187410223fd947cdc8212673",
+      "metadata_blob_sha": "d00ae37183ab21a9f6b13caf81db79a7ab9b6806",
+      "camera": "jp_taito",
+      "date": "2025-10-07T15:51:32+00:00",
+      "road": "Meiji-dori Ave / Minowa Crossing Gate",
+      "tracks": 10,
+      "vertices": 191
+    },
+    {
+      "site": "jp_taito",
+      "id": 6305,
+      "path": "database/jp_taito/6305_scenario.xosc",
+      "blob_sha": "27118119f5e6517d3ab5beb449f52f7903ec79ab",
+      "metadata_blob_sha": "d00ae37183ab21a9f6b13caf81db79a7ab9b6806",
+      "camera": "jp_taito",
+      "date": "2025-10-07T15:51:32+00:00",
+      "road": "Meiji-dori Ave / Minowa Crossing Gate",
+      "tracks": 10,
+      "vertices": 217
+    }
+  ],
+  "transfers": [
+    {
+      "source": "cz_zlin",
+      "target": "jp_taito",
+      "source_holdout_tracks": 5,
+      "target_holdout_tracks": 10,
+      "unadapted_quantile_mae_mps": 8.750254785726604,
+      "adapted_quantile_mae_mps": 13.73277227938256
+    },
+    {
+      "source": "jp_taito",
+      "target": "cz_zlin",
+      "source_holdout_tracks": 10,
+      "target_holdout_tracks": 5,
+      "unadapted_quantile_mae_mps": 8.750254785726604,
+      "adapted_quantile_mae_mps": 9.565010026787526
+    }
+  ]
+}
