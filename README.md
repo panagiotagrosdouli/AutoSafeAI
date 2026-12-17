@@ -1,15 +1,40 @@
 # AutoSafeAI
 
-Research prototype for integrated traffic-rule formalization, data-driven intersection scenario transfer, driver modelling, LLM scenario generation and Monte Carlo safety assessment, with VRU trajectory prediction.
+**Data-grounded research prototype for automated-driving safety.** Integrates five research directions: traffic-rule formalization, statistical scenario transfer, driver behaviour modelling, Monte Carlo assessment, and LLM scenario generation; includes a VRU trajectory prediction baseline.
 
-**Scientific integrity:** No invented observations, no precomputed fake metrics, no safety certification claims. Simulated counterfactual trajectories are labelled as simulations. Source datasets must be obtained under their own terms; raw data and run outputs must not be committed.
+## Evidence already produced
 
-The first implementation targets Germany's inD dataset and StVO, with a separate DUT empirical-data adapter for methodological experiments (not German legal compliance). See the implementation and documentation as they are added.
+- [Observed DUT dataset statistics](reports/dut_observed_summary.json): 3,132 measured rows from four CSVs, with upstream commit and blob provenance.
+- [Executed DUT experiment](reports/dut_executed_experiment.json): 84 approximately one-second VRU forecast windows, holdout driver acceleration estimation, and 2,000 conditional Monte Carlo runs. **These are simulated proximity events, not physical collision probabilities.**
+- [Reproduction script](experiments/dut_real_experiment.mjs): Node.js 20+; downloads the pinned source files after the user checks dataset permissions. Run `node experiments/dut_real_experiment.mjs`.
+- [Source-grounded German crosswalk rule proposal](rules/de_stvo_26.proposal.json): drafted by an LLM using retrieved official law; requires legal review.
 
-Sources:
+## Module status
+
+| Research direction | Implementation | Evidence status |
+|---|---|---|
+| Traffic rule formalization | Official-source TF-IDF retrieval, local Ollama inference, evidence check and narrow executable proxy | Grounded rule draft produced; local LLM pipeline not executed |
+| Statistical scenario transfer | Cross-site empirical speed quantile mapping | Code only; full scenario geometry transfer and validation pending |
+| Human driver modelling | Ridge acceleration model conditioned on speed and nearest VRU gap | Small DUT holdout experiment executed |
+| Monte Carlo safety validation | Seeded empirical-residual planar simulation, explicit proximity metric | 2,000 runs executed in JavaScript experiment; Python implementation not verified |
+| LLM scenario generation | Real candidate selection with source rule and measured states | Local LLM not executed; novel scenario synthesis, map and rule validation pending |
+| VRU trajectory prediction | Constant-velocity forecast against measured future position | DUT baseline executed; thesis model not available |
+
+## Run the Python prototype
+
+See [experiment instructions and limitations](docs/EXPERIMENTS.md).
+
+    python -m pip install -r requirements.txt
+    python -m pytest
+    python -m autosafe.cli --dataset dut --data data/dut --download-dut --out runs/dut_observed.json
+
+For inD, obtain access separately; no restricted raw data may be uploaded here. For LLM inference, install Ollama and a suitable local model, then use the CLI option documented above.
+
+## Sources and data governance
+
 - inD: https://levelxdata.com/ind-dataset/ — Bock et al., IEEE IV 2020, DOI 10.1109/IV47402.2020.9304839. Access requires approval; redistribution prohibited.
-- DUT: https://github.com/dongfang-steven-yang/vci-dataset-dut — Yang et al., IEEE IV 2019. Check dataset permissions before use; no redistribution assumed.
+- DUT: https://github.com/dongfang-steven-yang/vci-dataset-dut — Yang et al., IEEE IV 2019. Check dataset permissions before use; raw source data are not republished here.
 - German StVO: https://www.gesetze-im-internet.de/stvo_2013/
-- ASAM OpenSCENARIO XML: https://www.asam.net/standards/detail/openscenario-xml/
+- ASAM OpenSCENARIO XML: https://www.asam.net/standards/detail/openscenario-xml/ — planned integration; not yet validated.
 
-Status: initial research implementation, not independently validated.
+No invented observations, no precomputed fake metrics, no safety certification claims. Simulated counterfactuals are explicitly labelled. DUT is a Chinese campus dataset, not evidence for German law compliance or for transfer between distinct intersections. Current sample size is small. Actual German traffic data, road geometry, simulator integration, independent validation and full scenario generation remain necessary. Raw data and runs are ignored by Git.

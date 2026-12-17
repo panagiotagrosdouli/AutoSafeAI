@@ -1,0 +1,31 @@
+{
+  "id": "DE-StVO-26-1-proposal",
+  "jurisdiction": "DE",
+  "source_url": "https://www.gesetze-im-internet.de/stvo_2013/__26.html",
+  "source_section": "§ 26(1)",
+  "retrieved_on": "2026-12-17",
+  "evidence_excerpt_de": "welche den Überweg erkennbar benutzen wollen, das Überqueren der Fahrbahn zu ermöglichen",
+  "authoring_method": "LLM-generated proposal grounded in official source retrieved in this authoring session; not an output of the unexecuted local Ollama pipeline",
+  "applicability": {
+    "marked_pedestrian_crossing": true,
+    "road_user_intent_recognizable": true,
+    "vehicle_not_rail": true
+  },
+  "obligations": [
+    "enable_crossing",
+    "approach_at_moderate_speed",
+    "wait_if_necessary"
+  ],
+  "monitorable_subset": {
+    "trigger": "marked_crosswalk_and_pedestrian_intends_or_is_crossing",
+    "obligation": "allow_crossing",
+    "unknown_if_context_missing": true
+  },
+  "limitations": [
+    "The executable proxy covers only the crossing-enabled obligation for pedestrians, not the complete statute.",
+    "Recognizable intent, crosswalk status and vehicle type require independently established facts.",
+    "No numeric moderate-speed threshold inferred from law.",
+    "No application to DUT recordings in China."
+  ],
+  "status": "unreviewed legal interpretation"
+}
