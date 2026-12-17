@@ -47,8 +47,8 @@ class Engine:
         self.check(self.lib.SE_ReportObjectPosXYH(aid,float(xy[0]),float(xy[1]),float(h)),"report position")
         self.check(self.lib.SE_ReportObjectSpeed(aid,float(speed)),"report speed")
 
-def child(p,tag,**attrs):
-    return E.SubElement(p,tag,{k:str(v) for k,v in attrs.items()})
+def child(parent,tag,**attrs):
+    return E.SubElement(parent,tag,{k:str(v) for k,v in attrs.items()})
 
 def pos(p,xy,h):
     child(child(p,"Position"),"WorldPosition",x=float(xy[0]),y=float(xy[1]),z=0,h=float(h),p=0,r=0)
