@@ -1,0 +1,275 @@
+{
+  "cases": 104,
+  "selection": "all eligible moving vehicle states",
+  "exclusions": {
+    "vehicle_speed_below_0_5_mps": 0
+  },
+  "summary": {
+    "by_policy": [
+      {
+        "policy": "coast",
+        "cases": 104,
+        "initially_inside": 2,
+        "all_proximity_events": 10,
+        "outside_at_origin": 102,
+        "new_entries": 8,
+        "new_entry_fraction": 0.0784313725490196,
+        "mean_min_distance_m": 7.7197379724028075,
+        "mean_inside_sampled_duration_s": 0.046513119907615315,
+        "mean_distance_travelled_m": 10.411532688701376,
+        "mean_final_speed_mps": 3.4676188038202604,
+        "cases_with_effective_braking": 0
+      },
+      {
+        "policy": "CV",
+        "cases": 104,
+        "initially_inside": 2,
+        "all_proximity_events": 5,
+        "outside_at_origin": 102,
+        "new_entries": 3,
+        "new_entry_fraction": 0.029411764705882353,
+        "mean_min_distance_m": 8.33457405353531,
+        "mean_inside_sampled_duration_s": 0.03849361647526785,
+        "mean_distance_travelled_m": 9.334667840484855,
+        "mean_final_speed_mps": 2.901002545868725,
+        "cases_with_effective_braking": 26
+      },
+      {
+        "policy": "LSTM",
+        "cases": 104,
+        "initially_inside": 2,
+        "all_proximity_events": 5,
+        "outside_at_origin": 102,
+        "new_entries": 3,
+        "new_entry_fraction": 0.029411764705882353,
+        "mean_min_distance_m": 8.333048145975644,
+        "mean_inside_sampled_duration_s": 0.03849361647526785,
+        "mean_distance_travelled_m": 9.336273078869977,
+        "mean_final_speed_mps": 2.901002545868725,
+        "cases_with_effective_braking": 26
+      },
+      {
+        "policy": "Transformer",
+        "cases": 104,
+        "initially_inside": 2,
+        "all_proximity_events": 5,
+        "outside_at_origin": 102,
+        "new_entries": 3,
+        "new_entry_fraction": 0.029411764705882353,
+        "mean_min_distance_m": 8.330692647394049,
+        "mean_inside_sampled_duration_s": 0.03849361647526785,
+        "mean_distance_travelled_m": 9.338680936447663,
+        "mean_final_speed_mps": 2.901002545868725,
+        "cases_with_effective_braking": 26
+      }
+    ],
+    "paired_comparisons": [
+      {
+        "policy": "CV",
+        "reference": "coast",
+        "paired_cases": 104,
+        "outside_at_origin": 102,
+        "new_entries_avoided": 7,
+        "new_entries_introduced": 2,
+        "mean_min_distance_delta_m": 0.6148360811325021,
+        "mean_inside_duration_delta_s": -0.008019503432347468,
+        "mean_distance_travelled_delta_m": -1.0768648482165222,
+        "clip_macro_min_distance_delta_m": 0.39030293946087974,
+        "by_clip": [
+          {
+            "clip": "intersection_12",
+            "cases": 28,
+            "mean_min_distance_delta_m": 0.002552415548917735,
+            "mean_inside_duration_delta_s": -0.017872036220660074
+          },
+          {
+            "clip": "intersection_16",
+            "cases": 25,
+            "mean_min_distance_delta_m": 0.24786980308168094,
+            "mean_inside_duration_delta_s": 0.040033361134278564
+          },
+          {
+            "clip": "intersection_17",
+            "cases": 7,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "roundabout_10",
+            "cases": 44,
+            "mean_min_distance_delta_m": 1.3107895392129203,
+            "mean_inside_duration_delta_s": -0.03032830388960497
+          }
+        ]
+      },
+      {
+        "policy": "LSTM",
+        "reference": "coast",
+        "paired_cases": 104,
+        "outside_at_origin": 102,
+        "new_entries_avoided": 7,
+        "new_entries_introduced": 2,
+        "mean_min_distance_delta_m": 0.613310173572837,
+        "mean_inside_duration_delta_s": -0.008019503432347468,
+        "mean_distance_travelled_delta_m": -1.0752596098313985,
+        "clip_macro_min_distance_delta_m": 0.3890754855567116,
+        "by_clip": [
+          {
+            "clip": "intersection_12",
+            "cases": 28,
+            "mean_min_distance_delta_m": 0.002552415548917735,
+            "mean_inside_duration_delta_s": -0.017872036220660074
+          },
+          {
+            "clip": "intersection_16",
+            "cases": 25,
+            "mean_min_distance_delta_m": 0.2448520398749218,
+            "mean_inside_duration_delta_s": 0.040033361134278564
+          },
+          {
+            "clip": "intersection_17",
+            "cases": 7,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "roundabout_10",
+            "cases": 44,
+            "mean_min_distance_delta_m": 1.308897486803007,
+            "mean_inside_duration_delta_s": -0.03032830388960497
+          }
+        ]
+      },
+      {
+        "policy": "Transformer",
+        "reference": "coast",
+        "paired_cases": 104,
+        "outside_at_origin": 102,
+        "new_entries_avoided": 7,
+        "new_entries_introduced": 2,
+        "mean_min_distance_delta_m": 0.6109546749912405,
+        "mean_inside_duration_delta_s": -0.008019503432347468,
+        "mean_distance_travelled_delta_m": -1.0728517522537127,
+        "clip_macro_min_distance_delta_m": 0.3876836000312227,
+        "by_clip": [
+          {
+            "clip": "intersection_12",
+            "cases": 28,
+            "mean_min_distance_delta_m": 0.002552415548917735,
+            "mean_inside_duration_delta_s": -0.017872036220660074
+          },
+          {
+            "clip": "intersection_16",
+            "cases": 25,
+            "mean_min_distance_delta_m": 0.2448520398749218,
+            "mean_inside_duration_delta_s": 0.040033361134278564
+          },
+          {
+            "clip": "intersection_17",
+            "cases": 7,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "roundabout_10",
+            "cases": 44,
+            "mean_min_distance_delta_m": 1.3033299447010513,
+            "mean_inside_duration_delta_s": -0.03032830388960497
+          }
+        ]
+      },
+      {
+        "policy": "LSTM",
+        "reference": "CV",
+        "paired_cases": 104,
+        "outside_at_origin": 102,
+        "new_entries_avoided": 0,
+        "new_entries_introduced": 0,
+        "mean_min_distance_delta_m": -0.0015259075596651705,
+        "mean_inside_duration_delta_s": 0,
+        "mean_distance_travelled_delta_m": 0.001605238385123775,
+        "clip_macro_min_distance_delta_m": -0.0012274539041681922,
+        "by_clip": [
+          {
+            "clip": "intersection_12",
+            "cases": 28,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "intersection_16",
+            "cases": 25,
+            "mean_min_distance_delta_m": -0.0030177632067591633,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "intersection_17",
+            "cases": 7,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "roundabout_10",
+            "cases": 44,
+            "mean_min_distance_delta_m": -0.0018920524099136056,
+            "mean_inside_duration_delta_s": 0
+          }
+        ]
+      },
+      {
+        "policy": "Transformer",
+        "reference": "CV",
+        "paired_cases": 104,
+        "outside_at_origin": 102,
+        "new_entries_avoided": 0,
+        "new_entries_introduced": 0,
+        "mean_min_distance_delta_m": -0.0038814061412617137,
+        "mean_inside_duration_delta_s": 0,
+        "mean_distance_travelled_delta_m": 0.004013095962809491,
+        "clip_macro_min_distance_delta_m": -0.0026193394296570587,
+        "by_clip": [
+          {
+            "clip": "intersection_12",
+            "cases": 28,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "intersection_16",
+            "cases": 25,
+            "mean_min_distance_delta_m": -0.0030177632067591633,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "intersection_17",
+            "cases": 7,
+            "mean_min_distance_delta_m": 0,
+            "mean_inside_duration_delta_s": 0
+          },
+          {
+            "clip": "roundabout_10",
+            "cases": 44,
+            "mean_min_distance_delta_m": -0.007459594511869071,
+            "mean_inside_duration_delta_s": 0
+          }
+        ]
+      }
+    ],
+    "inference": "Descriptive within-state contrasts and clip means. Only four reused recording clips from two sites; no credible independent-cluster significance test or population inference."
+  },
+  "engine_sha256": "fd11c35d3b1d08a25d85d36b81a1c9b18df57d8df0214fdeaa2202aaa6a03b87",
+  "parameters": {
+    "dt_s": 0.16680567139282734,
+    "radius_m": 3,
+    "probability_threshold": 0.2,
+    "deceleration_mps2": 3,
+    "draws_per_control_step": 128
+  },
+  "scope": "Real esmini API feedback and externally integrated point dynamics. Pedestrian replay is fixed observed future; vehicle response is counterfactual. No road map, physical footprint, reactive pedestrian, production controller, or legal compliance. Sampled duration is a discrete right-endpoint approximation.",
+  "provenance": {
+    "run_id": 50146428369,
+    "job_id": 154632197801,
+    "source_commit": "f7401e165cfffa36202b276bb0e43b1cd0b81289",
+    "scope": "Exact aggregate output printed by successful workflow. Per-case results remain in workflow artifact. Repeated numerical risk draws not counted again."
+  }
+}
