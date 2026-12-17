@@ -32,8 +32,10 @@ def ollama_json(model,prompt,context,base="http://localhost:11434"):
     if not isinstance(obj,dict): raise ValueError("Model did not return an object")
     return obj
 
-def formalize(model,jurisdiction,query):
-    docs=retrieve(query,jurisdiction)
+def formalize(model,jurisdiction,query,*,documents=None):
+    docs=retrieve(query,jurisdiction) if documents is None else documents
+    if not docs:
+        raise ValueError("No retrieved evidence")
     rule=ollama_json(model,"Formalize one crosswalk rule. JSON keys: source_id, trigger, obligation, evidence, limitations. "
         "trigger must be marked_crosswalk_and_pedestrian_intends_or_is_crossing; obligation must be allow_crossing. "
         "Evidence must be an exact short substring from source text. If unsupported return an empty object.",docs)
@@ -44,7 +46,7 @@ def formalize(model,jurisdiction,query):
     source=next((d for d in docs if d["id"]==rule["source_id"]),None)
     if not source or not isinstance(evidence,str) or not 10<=len(evidence)<=500 or evidence not in source["text"]:
         raise ValueError("Unverifiable source evidence")
-    rule.update(jurisdiction=jurisdiction,source_url=source["url"],status="requires expert review; not a legal determination")
+    rule.update(jurisdiction=jurisdiction,source_url=source["url"],status="requires expert review; not a legal determination",evidence_mode=source.get("scope","live retrieval"))
     return rule
 
 def generate(model,rule,observed):

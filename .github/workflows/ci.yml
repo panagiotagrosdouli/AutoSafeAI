@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +23,5 @@ jobs:
       - run: node --check experiments/dut_safety_proxies.mjs
       - run: node --check experiments/dut_llm_crossing.mjs
       - run: node --check dashboard/app.js
+      - run: node --check experiments/dut_vru_benchmark.mjs
+      - run: python -m compileall -q experiments/integration

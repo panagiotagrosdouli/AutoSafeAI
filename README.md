@@ -54,3 +54,8 @@ No invented observations, no precomputed fake metrics, no safety certification c
 - [Executed TTC/PET proxy analysis](reports/dut_safety_proxies.json): 33 vehicle–pedestrian pairs, 3,334 synchronized pair frames. [Method](docs/SAFETY.md).
 - [LLM-authored scenario proposal](scenarios/dut_llm_crossing_001.json) and [executed four-variant report](reports/dut_llm_crossing_001.json). Not an autonomous LLM pipeline run or a compliance determination.
 - [Interactive dashboard](dashboard/index.html): run `python -m http.server 8000` from repository root, then open http://localhost:8000/dashboard/. Reports are real experimental outputs; no mock metrics. Browser testing pending.
+
+## Expanded VRU benchmark and integration repair
+
+- [Nine-clip position-only VRU benchmark](reports/dut_vru_benchmark.json): 87 matched prediction windows from 72 track instances, four predictors, 1–3 s horizons, track-macro ADE/FDE. [Reproduction script](experiments/dut_vru_benchmark.mjs). No learned model or causal sensor validation claimed.
+- First [integration run](https://github.com/panagiotagrosdouli/AutoSafeAI/actions/runs/50119468131) failed: engine step returned 1 without visible engine diagnostics, Playwright lacked Ubuntu 26.04 support, and official German law fetch timed out. Regular CI passed. Revised workflow pins Ubuntu 24.04, adds engine diagnostics, and permits explicitly labelled dated official-source excerpt fallback only on connection/timeout errors. Retry status must be checked in Actions; no success presumed.

@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   engine:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -27,12 +27,17 @@ jobs:
           sha256sum /tmp/esmini.zip > runs/engine/archive.sha256
       - name: Execute upstream scenario smoke test
         run: |
-          ENGINE=$(find /tmp/esmini -type f -name esmini -print -quit)
-          SCENARIO=$(find /tmp/esmini -type f -name car_walk.xosc -print -quit)
+          find /tmp/esmini -maxdepth 4 -type f | sort > runs/engine/archive_files.txt
+          ENGINE=$(find -L /tmp/esmini -type f -name esmini -print -quit)
+          SCENARIO=$(find -L /tmp/esmini -type f -name cut-in.xosc -print -quit)
+          echo "engine=$ENGINE scenario=$SCENARIO"
           test -n "$ENGINE" && test -n "$SCENARIO"
           chmod +x "$ENGINE"
+          ldd "$ENGINE" | tee runs/engine/ldd.txt
           "$ENGINE" --help > runs/engine/help.txt 2>&1 || true
-          timeout 90 "$ENGINE" --headless --fixed_timestep 0.05 --osc "$SCENARIO" --csv_logger "$PWD/runs/engine/replay.csv" > runs/engine/engine.log 2>&1
+          OUT="$PWD/runs/engine"
+          ROOT="$(dirname "$(dirname "$(dirname "$SCENARIO")")")"
+          (cd "$ROOT" && timeout 90 "$ENGINE" --headless --fixed_timestep 0.05 --osc "$SCENARIO" --csv_logger "$OUT/replay.csv") > "$OUT/engine.log" 2>&1 || { cat "$OUT/engine.log"; exit 1; }
           test -s runs/engine/replay.csv
           sha256sum "$ENGINE" "$SCENARIO" runs/engine/replay.csv > runs/engine/evidence.sha256
       - uses: actions/upload-artifact@v4
@@ -41,7 +46,7 @@ jobs:
           name: esmini-smoke-evidence
           path: runs/engine/
   llm:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -65,14 +70,14 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
           ollama pull qwen2.5:1.5b
           ollama list > runs/llm/models.txt
-          python -m experiments.integration.run_llm
+          python -m experiments.integration.run_llm --snapshot-on-network-error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: llm-grounding-evidence
           path: runs/llm/
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

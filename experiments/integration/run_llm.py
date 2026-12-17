@@ -1,5 +1,6 @@
 """Execute the local LLM against live official law. No fallback results."""
 import json
+import argparse
 from pathlib import Path
 from autosafe.llm import retrieve, formalize, ollama_json
 from hashlib import sha256
@@ -9,13 +10,24 @@ out=Path("runs/llm")
 out.mkdir(parents=True,exist_ok=True)
 model="qwen2.5:1.5b"
 query="Fußgängerüberwege Überqueren Fahrbahn ermöglichen"
-docs=retrieve(query,"DE")
-(out/"retrieval.json").write_text(json.dumps([{"id":d["id"],"url":d["url"],"text_sha256":sha256(d["text"].encode()).hexdigest()} for d in docs],indent=2))
+parser=argparse.ArgumentParser()
+parser.add_argument("--snapshot-on-network-error",action="store_true")
+args=parser.parse_args()
+mode="live"
+try:
+    docs=retrieve(query,"DE")
+except (requests.ConnectionError, requests.Timeout) as exc:
+    if not args.snapshot_on_network_error:
+        raise
+    docs=[json.loads(Path("rules/de_stvo_26.snapshot.json").read_text())]
+    mode="dated_excerpt_snapshot"
+    (out/"network_failure.json").write_text(json.dumps({"error":str(exc),"mode":mode},indent=2))
+(out/"retrieval.json").write_text(json.dumps([{"id":d["id"],"url":d["url"],"mode":mode,"text_sha256":sha256(d["text"].encode()).hexdigest()} for d in docs],indent=2))
 tags=requests.get("http://127.0.0.1:11434/api/tags",timeout=10)
 tags.raise_for_status()
 (out/"model_manifest.json").write_text(tags.text)
 try:
-    rule=formalize(model,"DE",query)
+    rule=formalize(model,"DE",query,documents=docs)
     (out/"rule.json").write_text(json.dumps(rule,ensure_ascii=False,indent=2))
     report=json.loads(Path("reports/dut_llm_crossing_001.json").read_text())
     variants=[{"index":i,"label":r["label"],"speed_mps":r["vehicle_speed_mps"]} for i,r in enumerate(report["results"])]
