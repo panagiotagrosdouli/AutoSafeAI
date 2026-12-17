@@ -1,0 +1,431 @@
+{
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "files": [
+    {
+      "clip": "intersection_01",
+      "blob_sha": "7501f64e0754e41ef0f64d194cf4e23415aa799c",
+      "rows": 1750,
+      "agents": 13
+    },
+    {
+      "clip": "intersection_02",
+      "blob_sha": "45e36ca2b8b1bcbe31bd8cc83133a4e0423c1bfc",
+      "rows": 538,
+      "agents": 4
+    },
+    {
+      "clip": "intersection_03",
+      "blob_sha": "5691157825b67e30f3c6308361e7bd7bccc2a00e",
+      "rows": 1277,
+      "agents": 11
+    },
+    {
+      "clip": "intersection_13",
+      "blob_sha": "8335c432020f2c5a10d9bed7d8e8d718876a19a4",
+      "rows": 1841,
+      "agents": 16
+    },
+    {
+      "clip": "intersection_14",
+      "blob_sha": "149eecdc3c6fd98064c08a3f0e5fc62f500ef864",
+      "rows": 1238,
+      "agents": 7
+    },
+    {
+      "clip": "intersection_15",
+      "blob_sha": "e72ab7b9f2134a60fe430219847c2cf575f02336",
+      "rows": 1621,
+      "agents": 12
+    },
+    {
+      "clip": "roundabout_06",
+      "blob_sha": "6968152409d37af30e1ba1db22995cbfa196af21",
+      "rows": 2101,
+      "agents": 16
+    },
+    {
+      "clip": "roundabout_08",
+      "blob_sha": "c10dc0844a50b2d0fd3f6c5384b8ffb433a66317",
+      "rows": 587,
+      "agents": 5
+    },
+    {
+      "clip": "roundabout_09",
+      "blob_sha": "9c7418b272de582930395f583c8dca0371b9d3b3",
+      "rows": 1937,
+      "agents": 15
+    }
+  ],
+  "fps": 23.98,
+  "history_s": 1.0008340283569641,
+  "method": "Four deterministic position-only predictors, fit separately on past 25 contiguous frames; all methods evaluated on identical windows requiring 72 future frames, origins separated by >=72 frames. Linear and quadratic derivatives anchored at last observed position. Macro averaging weights each track instance equally. No training on future observations.",
+  "summary": [
+    {
+      "method": "stationary",
+      "horizon_s": 1.0008340283569641,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.6586992321092598,
+      "window_mean_fde_m": 1.2625043950466186,
+      "track_macro_ade_m": 0.6712118020981931,
+      "track_macro_fde_m": 1.2838469301379334
+    },
+    {
+      "method": "stationary",
+      "horizon_s": 2.0016680567139282,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 1.2878113084328797,
+      "window_mean_fde_m": 2.5239881407743674,
+      "track_macro_ade_m": 1.3075446516002351,
+      "track_macro_fde_m": 2.558075310257981
+    },
+    {
+      "method": "stationary",
+      "horizon_s": 3.0025020850708923,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 1.9237438943910177,
+      "window_mean_fde_m": 3.8275394577771595,
+      "track_macro_ade_m": 1.9505489028458838,
+      "track_macro_fde_m": 3.875277338162991
+    },
+    {
+      "method": "cv_endpoint",
+      "horizon_s": 1.0008340283569641,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.10572986553501443,
+      "window_mean_fde_m": 0.2005572922612282,
+      "track_macro_ade_m": 0.10012878176667164,
+      "track_macro_fde_m": 0.18700659146477994
+    },
+    {
+      "method": "cv_endpoint",
+      "horizon_s": 2.0016680567139282,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.22176110376222843,
+      "window_mean_fde_m": 0.4733263074866484,
+      "track_macro_ade_m": 0.20531372535524015,
+      "track_macro_fde_m": 0.4292225796709504
+    },
+    {
+      "method": "cv_endpoint",
+      "horizon_s": 3.0025020850708923,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.3645025692402059,
+      "window_mean_fde_m": 0.8141120545253916,
+      "track_macro_ade_m": 0.3311452442544544,
+      "track_macro_fde_m": 0.7237749599729179
+    },
+    {
+      "method": "linear_fit",
+      "horizon_s": 1.0008340283569641,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.10889277549704421,
+      "window_mean_fde_m": 0.20517083420925883,
+      "track_macro_ade_m": 0.10378436216958478,
+      "track_macro_fde_m": 0.19306312037019524
+    },
+    {
+      "method": "linear_fit",
+      "horizon_s": 2.0016680567139282,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.228331936140164,
+      "window_mean_fde_m": 0.48795679707900985,
+      "track_macro_ade_m": 0.21320376830297985,
+      "track_macro_fde_m": 0.44737929398565196
+    },
+    {
+      "method": "linear_fit",
+      "horizon_s": 3.0025020850708923,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.3746113662131898,
+      "window_mean_fde_m": 0.8332452281572026,
+      "track_macro_ade_m": 0.3434106323951872,
+      "track_macro_fde_m": 0.7468308788802973
+    },
+    {
+      "method": "quadratic_fit",
+      "horizon_s": 1.0008340283569641,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.1995980429067833,
+      "window_mean_fde_m": 0.4241237282904805,
+      "track_macro_ade_m": 0.20093004166945583,
+      "track_macro_fde_m": 0.42325669820935485
+    },
+    {
+      "method": "quadratic_fit",
+      "horizon_s": 2.0016680567139282,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.5168824862300341,
+      "window_mean_fde_m": 1.2722013813589346,
+      "track_macro_ade_m": 0.5138996735766242,
+      "track_macro_fde_m": 1.2519058894300819
+    },
+    {
+      "method": "quadratic_fit",
+      "horizon_s": 3.0025020850708923,
+      "windows": 87,
+      "tracks": 72,
+      "window_mean_ade_m": 0.9800112585717523,
+      "window_mean_fde_m": 2.553450617280502,
+      "track_macro_ade_m": 0.9634843901722845,
+      "track_macro_fde_m": 2.4842454309210584
+    }
+  ],
+  "by_site": {
+    "crosswalk": [
+      {
+        "method": "stationary",
+        "horizon_s": 1.0008340283569641,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.6289031617666644,
+        "window_mean_fde_m": 1.2033201514853642,
+        "track_macro_ade_m": 0.6387719440289309,
+        "track_macro_fde_m": 1.217426648727883
+      },
+      {
+        "method": "stationary",
+        "horizon_s": 2.0016680567139282,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 1.2290828725310206,
+        "window_mean_fde_m": 2.4073703929346304,
+        "track_macro_ade_m": 1.2408192675206235,
+        "track_macro_fde_m": 2.422696696961242
+      },
+      {
+        "method": "stationary",
+        "horizon_s": 3.0025020850708923,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 1.8357002163715188,
+        "window_mean_fde_m": 3.6525336240067228,
+        "track_macro_ade_m": 1.8489459867727762,
+        "track_macro_fde_m": 3.6701866649028827
+      },
+      {
+        "method": "cv_endpoint",
+        "horizon_s": 1.0008340283569641,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.12182173849689919,
+        "window_mean_fde_m": 0.23332726200797566,
+        "track_macro_ade_m": 0.11830217465141195,
+        "track_macro_fde_m": 0.22280332915703946
+      },
+      {
+        "method": "cv_endpoint",
+        "horizon_s": 2.0016680567139282,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.26201951382268257,
+        "window_mean_fde_m": 0.5733223771587174,
+        "track_macro_ade_m": 0.24940353350971844,
+        "track_macro_fde_m": 0.5368978693837342
+      },
+      {
+        "method": "cv_endpoint",
+        "horizon_s": 3.0025020850708923,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.44071215456569063,
+        "window_mean_fde_m": 1.0056089582469212,
+        "track_macro_ade_m": 0.4133516411071724,
+        "track_macro_fde_m": 0.9266564092913742
+      },
+      {
+        "method": "linear_fit",
+        "horizon_s": 1.0008340283569641,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.1248694976777599,
+        "window_mean_fde_m": 0.2373173910888298,
+        "track_macro_ade_m": 0.1220835210067525,
+        "track_macro_fde_m": 0.22884875971450352
+      },
+      {
+        "method": "linear_fit",
+        "horizon_s": 2.0016680567139282,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.26767743523971077,
+        "window_mean_fde_m": 0.5832689178984449,
+        "track_macro_ade_m": 0.256828617896579,
+        "track_macro_fde_m": 0.550836343758657
+      },
+      {
+        "method": "linear_fit",
+        "horizon_s": 3.0025020850708923,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.44852609773685337,
+        "window_mean_fde_m": 1.0202185075244559,
+        "track_macro_ade_m": 0.423792796388131,
+        "track_macro_fde_m": 0.9459308127977529
+      },
+      {
+        "method": "quadratic_fit",
+        "horizon_s": 1.0008340283569641,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.20556220418685595,
+        "window_mean_fde_m": 0.43677422412680583,
+        "track_macro_ade_m": 0.20959190701541056,
+        "track_macro_fde_m": 0.43954229525080235
+      },
+      {
+        "method": "quadratic_fit",
+        "horizon_s": 2.0016680567139282,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 0.5328161372961202,
+        "window_mean_fde_m": 1.3122632577122548,
+        "track_macro_ade_m": 0.5333431428384202,
+        "track_macro_fde_m": 1.293560056112742
+      },
+      {
+        "method": "quadratic_fit",
+        "horizon_s": 3.0025020850708923,
+        "windows": 61,
+        "tracks": 46,
+        "window_mean_ade_m": 1.0101648391406406,
+        "window_mean_fde_m": 2.6316077226204255,
+        "track_macro_ade_m": 0.9941293866139371,
+        "track_macro_fde_m": 2.5487725739730096
+      }
+    ],
+    "shared_space": [
+      {
+        "method": "stationary",
+        "horizon_s": 1.0008340283569641,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.7286053971438105,
+        "window_mean_fde_m": 1.4013597357095595,
+        "track_macro_ade_m": 0.7286053971438105,
+        "track_macro_fde_m": 1.4013597357095595
+      },
+      {
+        "method": "stationary",
+        "horizon_s": 2.0016680567139282,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 1.425597254202624,
+        "window_mean_fde_m": 2.7975913183983683,
+        "track_macro_ade_m": 1.425597254202624,
+        "track_macro_fde_m": 2.7975913183983683
+      },
+      {
+        "method": "stationary",
+        "horizon_s": 3.0025020850708923,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 2.1303079082059955,
+        "window_mean_fde_m": 4.238130067777032,
+        "track_macro_ade_m": 2.1303079082059955,
+        "track_macro_fde_m": 4.238130067777032
+      },
+      {
+        "method": "cv_endpoint",
+        "horizon_s": 1.0008340283569641,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.06797585589366952,
+        "window_mean_fde_m": 0.12367390170155151,
+        "track_macro_ade_m": 0.06797585589366952,
+        "track_macro_fde_m": 0.12367390170155151
+      },
+      {
+        "method": "cv_endpoint",
+        "horizon_s": 2.0016680567139282,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.1273086801588555,
+        "window_mean_fde_m": 0.23872014402525604,
+        "track_macro_ade_m": 0.1273086801588555,
+        "track_macro_fde_m": 0.23872014402525604
+      },
+      {
+        "method": "cv_endpoint",
+        "horizon_s": 3.0025020850708923,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.18570315751503022,
+        "window_mean_fde_m": 0.36483085733257153,
+        "track_macro_ade_m": 0.18570315751503022,
+        "track_macro_fde_m": 0.36483085733257153
+      },
+      {
+        "method": "linear_fit",
+        "horizon_s": 1.0008340283569641,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.07140892730382657,
+        "window_mean_fde_m": 0.1297500661456499,
+        "track_macro_ade_m": 0.07140892730382657,
+        "track_macro_fde_m": 0.1297500661456499
+      },
+      {
+        "method": "linear_fit",
+        "horizon_s": 2.0016680567139282,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.13602134209891975,
+        "window_mean_fde_m": 0.2643398982334121,
+        "track_macro_ade_m": 0.13602134209891975,
+        "track_macro_fde_m": 0.2643398982334121
+      },
+      {
+        "method": "linear_fit",
+        "horizon_s": 3.0025020850708923,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.20119603456151747,
+        "window_mean_fde_m": 0.3945771496417232,
+        "track_macro_ade_m": 0.20119603456151747,
+        "track_macro_fde_m": 0.3945771496417232
+      },
+      {
+        "method": "quadratic_fit",
+        "horizon_s": 1.0008340283569641,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.1856052029804589,
+        "window_mean_fde_m": 0.39444371882833285,
+        "track_macro_ade_m": 0.1856052029804589,
+        "track_macro_fde_m": 0.39444371882833285
+      },
+      {
+        "method": "quadratic_fit",
+        "horizon_s": 2.0016680567139282,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.4794996894980625,
+        "window_mean_fde_m": 1.178210056068451,
+        "track_macro_ade_m": 0.4794996894980625,
+        "track_macro_fde_m": 1.178210056068451
+      },
+      {
+        "method": "quadratic_fit",
+        "horizon_s": 3.0025020850708923,
+        "windows": 26,
+        "tracks": 26,
+        "window_mean_ade_m": 0.9092663195447455,
+        "window_mean_fde_m": 2.370082023982991,
+        "track_macro_ade_m": 0.9092663195447455,
+        "track_macro_fde_m": 2.370082023982991
+      }
+    ]
+  },
+  "limitations": "Convenience selection of nine relatively small pedestrian clips from two campus sites; no bicycle data, no independent generalization or learned thesis model. Filtered source positions may incorporate smoothing/future information upstream; not proven causal online sensor data. Windows share track context; no IID inference. Long-window eligibility selects longer tracks. No safety claims."
+}
