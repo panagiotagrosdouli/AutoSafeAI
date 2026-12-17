@@ -26,3 +26,4 @@ jobs:
       - run: node --check experiments/dut_vru_benchmark.mjs
       - run: python -m compileall -q experiments/integration
       - run: node --check experiments/dut_probabilistic.mjs
+      - run: node --check experiments/dut_external_risk.mjs

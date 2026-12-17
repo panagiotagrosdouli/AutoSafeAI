@@ -68,3 +68,7 @@ No invented observations, no precomputed fake metrics, no safety certification c
 ## Integration evidence and source compatibility
 
 [Integration run 50124362246](https://github.com/panagiotagrosdouli/AutoSafeAI/actions/runs/50124362246) confirmed local Qwen 2.5 3B inference with the structured evidence gate, esmini smoke replay, Chromium and regular CI. The real DriveInsight source failed OpenSCENARIO 1.0 validation (exit 2). The revised workflow generates a separate headless compatibility derivative, explicitly removes only visual references and checks that motion/timing/road-reference subtrees are unchanged. Both original and derivative schema results are retained. The next run is not yet verified. No legal compliance or real collision claims.
+
+## Additional held-out risk evaluation
+
+[Executed risk report](reports/dut_external_risk.json): four additional clips, 104 eligible vehicle–pedestrian windows and 104,000 residual-bootstrap draws. Observed center-distance event counts at 2/3/4 m are 0/14/27. The probabilistic Brier score is descriptively lower than deterministic CV at all three radii; no statistical significance or collision-risk validation claimed. The dashboard now reads nine committed experiment reports. The source compatibility replay and latest dashboard checks are subject to Actions verification.
