@@ -1,0 +1,138 @@
+{
+  "source_commit": "80b8c746833664cd1e5244fccad79c7f2a7cbe31",
+  "files": [
+    {
+      "clip": "intersection_01",
+      "blob_sha": "7501f64e0754e41ef0f64d194cf4e23415aa799c",
+      "rows": 1750,
+      "agents": 13,
+      "windows": 14
+    },
+    {
+      "clip": "intersection_02",
+      "blob_sha": "45e36ca2b8b1bcbe31bd8cc83133a4e0423c1bfc",
+      "rows": 538,
+      "agents": 4,
+      "windows": 4
+    },
+    {
+      "clip": "intersection_03",
+      "blob_sha": "5691157825b67e30f3c6308361e7bd7bccc2a00e",
+      "rows": 1277,
+      "agents": 11,
+      "windows": 9
+    },
+    {
+      "clip": "intersection_13",
+      "blob_sha": "8335c432020f2c5a10d9bed7d8e8d718876a19a4",
+      "rows": 1841,
+      "agents": 16,
+      "windows": 11
+    },
+    {
+      "clip": "intersection_14",
+      "blob_sha": "149eecdc3c6fd98064c08a3f0e5fc62f500ef864",
+      "rows": 1238,
+      "agents": 7,
+      "windows": 13
+    },
+    {
+      "clip": "intersection_15",
+      "blob_sha": "e72ab7b9f2134a60fe430219847c2cf575f02336",
+      "rows": 1621,
+      "agents": 12,
+      "windows": 10
+    },
+    {
+      "clip": "roundabout_06",
+      "blob_sha": "6968152409d37af30e1ba1db22995cbfa196af21",
+      "rows": 2101,
+      "agents": 16,
+      "windows": 12
+    },
+    {
+      "clip": "roundabout_08",
+      "blob_sha": "c10dc0844a50b2d0fd3f6c5384b8ffb433a66317",
+      "rows": 587,
+      "agents": 5,
+      "windows": 3
+    },
+    {
+      "clip": "roundabout_09",
+      "blob_sha": "9c7418b272de582930395f583c8dca0371b9d3b3",
+      "rows": 1937,
+      "agents": 15,
+      "windows": 11
+    }
+  ],
+  "directions": [
+    {
+      "source": "crosswalk",
+      "target": "shared_space",
+      "train_windows": 61,
+      "test_windows": 26,
+      "test_tracks": 26,
+      "metrics": [
+        {
+          "horizon_s": 1.0008340283569641,
+          "cv_macro_ade_m": 0.06797585589366949,
+          "learned_macro_ade_m": 0.06807852520680488,
+          "cv_macro_fde_m": 0.12367390170155136,
+          "learned_macro_fde_m": 0.12429725781327555,
+          "paired_macro_ade_delta_m": 0.00010266931313539229
+        },
+        {
+          "horizon_s": 2.0016680567139282,
+          "cv_macro_ade_m": 0.1273086801588555,
+          "learned_macro_ade_m": 0.1284851034944683,
+          "cv_macro_fde_m": 0.2387201440252561,
+          "learned_macro_fde_m": 0.24879959474043556,
+          "paired_macro_ade_delta_m": 0.0011764233356127973
+        },
+        {
+          "horizon_s": 3.0025020850708923,
+          "cv_macro_ade_m": 0.1857031575150302,
+          "learned_macro_ade_m": 0.19277610768712955,
+          "cv_macro_fde_m": 0.3648308573325711,
+          "learned_macro_fde_m": 0.38852968112195246,
+          "paired_macro_ade_delta_m": 0.007072950172099357
+        }
+      ]
+    },
+    {
+      "source": "shared_space",
+      "target": "crosswalk",
+      "train_windows": 26,
+      "test_windows": 61,
+      "test_tracks": 46,
+      "metrics": [
+        {
+          "horizon_s": 1.0008340283569641,
+          "cv_macro_ade_m": 0.11830217465141196,
+          "learned_macro_ade_m": 0.11777053629016285,
+          "cv_macro_fde_m": 0.22280332915703946,
+          "learned_macro_fde_m": 0.22271876221810888,
+          "paired_macro_ade_delta_m": -0.0005316383612491149
+        },
+        {
+          "horizon_s": 2.0016680567139282,
+          "cv_macro_ade_m": 0.24940353350971853,
+          "learned_macro_ade_m": 0.24948280551641155,
+          "cv_macro_fde_m": 0.5368978693837342,
+          "learned_macro_fde_m": 0.5399146606449019,
+          "paired_macro_ade_delta_m": 0.00007927200669302636
+        },
+        {
+          "horizon_s": 3.0025020850708923,
+          "cv_macro_ade_m": 0.4133516411071724,
+          "learned_macro_ade_m": 0.4163757845234054,
+          "cv_macro_fde_m": 0.9266564092913743,
+          "learned_macro_fde_m": 0.941378176285997,
+          "paired_macro_ade_delta_m": 0.003024143416233027
+        }
+      ]
+    }
+  ],
+  "method": "Leave-one-location-out empirical mean residual forecast, learned exclusively from the other site. Identical 25-frame history and 72-frame future contiguous windows, 72-frame origin stride. Residuals in observed heading coordinates; track-macro ADE/FDE. No tuning or calibration on target.",
+  "limitations": "Nine convenience-selected clips previously analyzed; location-disjoint fit/test does not imply a fresh blind evaluation. Only two sites, filtered pedestrian positions, no independent dataset, no significance test, no neural models evaluated in this report."
+}
